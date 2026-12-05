@@ -24,6 +24,11 @@ export function winProbability(eloA: number, eloB: number, c: number) {
   return 1 / (1 + Math.exp(c * (eloA - eloB)));
 }
 
+/** Standard Elo expected score, used by the class badminton ratings. */
+export function expectedScore(own: number, opp: number, scale = 400) {
+  return 1 / (1 + 10 ** ((opp - own) / scale));
+}
+
 export function computeElo(games: EloGame[], params: EloParams, roster: Team[]) {
   const elo: Record<string, number> = {};
   for (const team of roster) elo[team.id] = ELO_START;

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { isSport, sportLabel, sportMeta } from "@/lib/sports";
-import { matchesForSport, newsForSport, getTeam, teamsForSport } from "@/data/queries";
+import { matchesForSport, newsForSport, getTeam, rankingFor, teamsForSport } from "@/data/queries";
 import { eloGamesFor, eloParamsFor } from "@/lib/elo-store";
 import { computeElo } from "@/lib/elo";
 import { Card, PageHeader } from "@/components/Ui";
@@ -19,7 +19,10 @@ export default async function SportOverviewPage({ params }: Props) {
   const { sport } = await params;
   if (!isSport(sport)) notFound();
   const teams = teamsForSport(sport);
-  const table = computeElo(eloGamesFor(sport), eloParamsFor(sport), teams).board.slice(0, 3);
+  const table =
+    sport === "badminton"
+      ? rankingFor(sport).slice(0, 3).map((row) => ({ teamId: row.teamId, elo: row.elo }))
+      : computeElo(eloGamesFor(sport), eloParamsFor(sport), teams).board.slice(0, 3);
   const latest = matchesForSport(sport)[0];
   const posts = newsForSport(sport);
 

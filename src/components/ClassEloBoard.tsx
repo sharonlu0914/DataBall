@@ -1,0 +1,219 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import Link from "next/link";
+import { Card } from "@/components/Ui";
+import { EloOutcome, PredictButton } from "@/components/EloPrediction";
+import { expectedScore, predictionTake } from "@/lib/elo";
+import type { RatingBranch, RatingsFile, RubberRecord } from "@/lib/ratings-store";
+
+const COLORS = ["#003262", "#FDB515", "#2D6A4F", "#C4820E", "#6C4C9F", "#8C1515"];
+
+function classHref(code: string) {
+  return `/classes/${code.trim().toLowerCase()}`;
+}
+
+function Chart({ history }: { history: RatingBranch["history"] }) {
+  const teams = Object.keys(history[0]?.ratings ?? {}).sort();
+  if (teams.length === 0 || history.length < 2) return null;
+  const w = 860;
+  const h = 280;
+  const padL = 48;
+  const padR = 72;
+  const padT = 16;
+  const padB = 36;
+  const values = history.flatMap((snap) => teams.map((t) => snap.ratings[t]));
+  const lo = Math.min(...values) - 20;
+  const hi = Math.max(...values) + 20;
+  const x = (i: number) => padL + (i * (w - padL - padR)) / Math.max(1, history.length - 1);
+  const y = (v: number) => padT + ((hi - v) / (hi - lo)) * (h - padT - padB);
+
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} className="h-auto w-full" role="img" aria-label="Elo over time">
+      {history.map((snap, i) => (
+        <text key={snap.round} x={x(i)} y={h - 8} textAnchor="middle" className="fill-berkeley/50" fontSize="10">
+          {snap.label.replace("Group period ", "P")}
+        </text>
+      ))}
+      {teams.map((team, ti) => {
+        const pts = history.map((snap, i) => `${x(i).toFixed(1)},${y(snap.ratings[team]).toFixed(1)}`).join(" ");
+        const last = history[history.length - 1].ratings[team];
+        return (
+          <g key={team}>
+            <polyline fill="none" stroke={COLORS[ti % COLORS.length]} strokeWidth="2.2" points={pts} />
+            <text x={w - padR + 8} y={y(last) + 4} fontSize="11" fill={COLORS[ti % COLORS.length]}>
+              {team}
+            </text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+export function ClassEloBoard({
+  file,
+  records,
+}: {
+  file: RatingsFile;
+  records: Record<string, RubberRecord>;
+}) {
+  const [kind, setKind] = useState<"plain" | "margin">("plain");
+  const [predA, setPredA] = useState(file.plain.ratings[0]?.team ?? "");
+  const [predB, setPredB] = useState(file.plain.ratings[1]?.team ?? "");
+  const [revealed, setRevealed] = useState(false);
+
+  const branch = file[kind];
+  const scale = file.params.scale || 400;
+  const last = branch.history[branch.history.length - 1]?.ratings ?? {};
+  const prev = branch.history[branch.history.length - 2]?.ratings ?? {};
+  const classes = useMemo(() => branch.ratings.map((row) => row.team), [branch]);
+
+  const eloA = last[predA] ?? file.params.init;
+  const eloB = last[predB] ?? file.params.init;
+  const pctA = expectedScore(eloA, eloB, scale);
+
+  return (
+    <div className="space-y-10">
+      <div className="flex flex-wrap gap-2">
+        {(
+          [
+            ["plain", "Plain Elo"],
+            ["margin", "Margin Elo"],
+          ] as const
+        ).map(([key, label]) => (
+          <button
+            key={key}
+            type="button"
+            onClick={() => {
+              setKind(key);
+              setRevealed(false);
+            }}
+            className={`label-ui rounded-full px-3 py-1.5 text-[0.7rem] ${
+              kind === key ? "border-2 border-gold bg-gold/20 text-berkeley" : "border border-black/10 bg-white text-berkeley/80"
+            }`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
+      <section>
+        <h2 className="label-ui mb-4 flex items-center gap-3 text-[0.75rem] text-berkeley/50">
+          Current board
+          <span className="h-px flex-1 bg-berkeley/15" />
+        </h2>
+        <div className="space-y-2">
+          {branch.ratings.map((row, index) => {
+            const rec = records[row.team];
+            const delta = row.team in last && row.team in prev ? last[row.team] - prev[row.team] : null;
+            return (
+              <div
+                key={row.team}
+                className={`flex w-full items-center gap-4 rounded-lg border bg-white px-4 py-3 ${
+                  index === 0 ? "border-gold" : "border-berkeley/10"
+                }`}
+              >
+                <span className={`w-8 font-mono text-sm font-bold ${index === 0 ? "text-gold-dark" : "text-berkeley/35"}`}>
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <Link href={classHref(row.team)} className="font-heading text-lg hover:text-gold-dark">
+                    {row.team}
+                  </Link>
+                  <span className="ml-2 font-mono text-[10px] text-berkeley/40">
+                    {row.games} GP · {rec?.wins ?? 0}–{rec?.losses ?? 0}
+                  </span>
+                </span>
+                <span className="font-mono text-xl font-bold tabular-nums">
+                  {Math.round(row.rating)}
+                  {delta !== null ? (
+                    <span className={`ml-2 text-xs ${delta >= 0 ? "text-emerald-700" : "text-gold-dark"}`}>
+                      {delta >= 0 ? `+${Math.round(delta)}` : Math.round(delta)}
+                    </span>
+                  ) : null}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      <section>
+        <h2 className="label-ui mb-4 flex items-center gap-3 text-[0.75rem] text-berkeley/50">
+          Rating path
+          <span className="h-px flex-1 bg-berkeley/15" />
+        </h2>
+        <Card className="overflow-x-auto">
+          <Chart history={branch.history} />
+        </Card>
+      </section>
+
+      <section>
+        <h2 className="label-ui mb-4 flex items-center gap-3 text-[0.75rem] text-berkeley/50">
+          Matchup
+          <span className="h-px flex-1 bg-berkeley/15" />
+        </h2>
+        <Card>
+          <div className="grid items-end gap-3 sm:grid-cols-[1fr_auto_1fr]">
+            <label className="text-sm">
+              <span className="label-ui text-[0.65rem] text-berkeley/45">Class one</span>
+              <select
+                className="mt-1 w-full rounded-lg border border-berkeley/15 px-3 py-2"
+                value={predA}
+                onChange={(e) => {
+                  setPredA(e.target.value);
+                  setRevealed(false);
+                }}
+              >
+                {classes.map((code) => (
+                  <option key={code} value={code}>
+                    {code}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <p className="label-ui pb-3 text-center text-[0.7rem] text-berkeley/35">VS</p>
+            <label className="text-sm">
+              <span className="label-ui text-[0.65rem] text-berkeley/45">Class two</span>
+              <select
+                className="mt-1 w-full rounded-lg border border-berkeley/15 px-3 py-2"
+                value={predB}
+                onChange={(e) => {
+                  setPredB(e.target.value);
+                  setRevealed(false);
+                }}
+              >
+                {classes.map((code) => (
+                  <option key={`b-${code}`} value={code}>
+                    {code}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+          {predA && predB && predA !== predB ? (
+            <>
+              <PredictButton disabled={revealed} onClick={() => setRevealed(true)} />
+              {revealed ? (
+                <EloOutcome
+                  nameA={predA}
+                  nameB={predB}
+                  eloA={Math.round(eloA)}
+                  eloB={Math.round(eloB)}
+                  pctA={pctA}
+                  pctB={1 - pctA}
+                  comment={predictionTake({ nameA: predA, nameB: predB, pctA })}
+                />
+              ) : (
+                <p className="mt-3 text-sm text-berkeley/50">Pick two classes, then hit Predict.</p>
+              )}
+            </>
+          ) : (
+            <p className="mt-4 text-sm text-berkeley/50">Pick two different classes.</p>
+          )}
+        </Card>
+      </section>
+    </div>
+  );
+}

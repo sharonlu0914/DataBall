@@ -25,9 +25,13 @@ export default async function RankingsPage({ params }: Props) {
       <PageHeader
         kicker={sportLabel(sport)}
         title="Rankings"
-        lede="Class teams ordered by Elo. Wins, losses, and point differential sit beside the rating."
+        lede={
+          sport === "badminton"
+            ? "Classes ordered by league Elo. W–L is rubber record; PF/PA are rally points when a score sheet exists."
+            : "Class teams ordered by Elo. Wins, losses, and point differential sit beside the rating."
+        }
       />
-      {editor ? <RankingsEditor sport={sport} rows={rows} teams={teamsForSport(sport)} /> : null}
+      {editor && sport !== "badminton" ? <RankingsEditor sport={sport} rows={rows} teams={teamsForSport(sport)} /> : null}
       <div className="overflow-x-auto rounded-xl border border-black/10 bg-white">
         <table className="w-full text-left text-sm">
           <thead className="border-b border-black/10 bg-berkeley text-paper">

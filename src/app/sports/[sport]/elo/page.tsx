@@ -6,6 +6,8 @@ import { PageHeader } from "@/components/Ui";
 import { isEditor } from "@/lib/auth";
 import { eloGamesFor, eloParamsFor } from "@/lib/elo-store";
 import { EloBoard } from "@/components/EloBoard";
+import { ClassEloBoard } from "@/components/ClassEloBoard";
+import { readClassRatings, rubberRecords } from "@/lib/ratings-store";
 
 type Props = { params: Promise<{ sport: string }> };
 
@@ -17,6 +19,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function EloPage({ params }: Props) {
   const { sport } = await params;
   if (!isSport(sport)) notFound();
+  const classRatings = sport === "badminton" ? readClassRatings() : null;
+  if (sport === "badminton" && classRatings) {
+    return (
+      <div>
+        <PageHeader
+          kicker={sportLabel(sport)}
+          title="Elo"
+          lede="Class ratings from every rubber in Match details. Plain Elo first; Margin Elo weighs blowouts. Predict uses the current board."
+        />
+        <ClassEloBoard file={classRatings} records={rubberRecords()} />
+      </div>
+    );
+  }
   const [editor, teams, classes] = await Promise.all([isEditor(), Promise.resolve(teamsForSport(sport)), Promise.resolve(allClasses())]);
   const games = eloGamesFor(sport);
   const eloParams = eloParamsFor(sport);

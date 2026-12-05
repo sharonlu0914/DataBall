@@ -1,11 +1,19 @@
 import { allMatches, getTeam, teamsForSport } from "@/lib/league-store";
 import { eloGamesFor, eloParamsFor } from "@/lib/elo-store";
-import { computeElo, h2hNote, predictionTake, winProbability } from "@/lib/elo";
+import { computeElo, expectedScore, h2hNote, predictionTake, winProbability } from "@/lib/elo";
+import { classTeamId, readClassRatings } from "@/lib/ratings-store";
 import { SPORTS, type HomeMatchCard, type Match, type Sport } from "@/lib/types";
 
 function ratings() {
-  const map = {} as Record<Sport, { elo: Record<string, number>; c: number }>;
+  const map = {} as Record<Sport, { elo: Record<string, number>; c: number; scale?: number }>;
+  const classFile = readClassRatings();
   for (const sport of SPORTS) {
+    if (sport === "badminton" && classFile) {
+      const elo: Record<string, number> = {};
+      for (const row of classFile.plain.ratings) elo[classTeamId(row.team)] = row.rating;
+      map[sport] = { elo, c: eloParamsFor(sport).c, scale: classFile.params.scale };
+      continue;
+    }
     map[sport] = {
       elo: computeElo(eloGamesFor(sport), eloParamsFor(sport), teamsForSport(sport)).elo,
       c: eloParamsFor(sport).c,
@@ -17,10 +25,11 @@ function ratings() {
 function toCard(match: Match, pack: ReturnType<typeof ratings>): HomeMatchCard {
   const a = getTeam(match.teamAId);
   const b = getTeam(match.teamBId);
-  const { elo, c } = pack[match.sport];
-  const eloA = elo[match.teamAId] ?? 1000;
-  const eloB = elo[match.teamBId] ?? 1000;
-  const pctA = winProbability(eloA, eloB, c);
+  const { elo, c, scale } = pack[match.sport];
+  const fallback = match.sport === "badminton" ? 1500 : 1000;
+  const eloA = elo[match.teamAId] ?? fallback;
+  const eloB = elo[match.teamBId] ?? fallback;
+  const pctA = scale ? expectedScore(eloA, eloB, scale) : winProbability(eloA, eloB, c);
   const nameA = a?.name ?? "TBD";
   const nameB = b?.name ?? "TBD";
   return {
@@ -38,8 +47,8 @@ function toCard(match: Match, pack: ReturnType<typeof ratings>): HomeMatchCard {
     scoreB: match.scoreB,
     pctA,
     pctB: 1 - pctA,
-    eloA,
-    eloB,
+    eloA: Math.round(eloA),
+    eloB: Math.round(eloB),
     comment: predictionTake({
       nameA,
       nameB,

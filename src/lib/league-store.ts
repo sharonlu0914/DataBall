@@ -5,6 +5,7 @@ import {
   teams as seedTeams,
 } from "@/data/seed";
 import { readJsonFile, writeJsonFile } from "@/lib/json-store";
+import { badmintonRanking } from "@/lib/ratings-store";
 import type { Championship, Match, RankingRow, Sport, SportStatRow, Team } from "@/lib/types";
 
 function overlayById<T extends { id: string }>(extra: T[], seed: T[]) {
@@ -47,9 +48,13 @@ export function matchesForSport(sport: Sport) {
 }
 
 export function rankingFor(sport: Sport) {
+  if (sport === "badminton") {
+    const computed = badmintonRanking();
+    if (computed.length) return computed;
+  }
   const extra = readJsonFile<Partial<Record<Sport, RankingRow[]>>>("data/rankings.json", {});
   const rows = extra[sport]?.length ? extra[sport]! : seedRankings[sport];
-  return [...rows].sort((a, b) => b.elo - a.elo);
+  return [...(rows ?? [])].sort((a, b) => b.elo - a.elo);
 }
 
 export function championshipsForSport(sport: Sport) {
