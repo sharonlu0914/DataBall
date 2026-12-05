@@ -5,9 +5,9 @@ import { displayName, editorEmails, getSession } from "@/lib/auth";
 export default async function AccountPage({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string; mode?: string }>;
+  searchParams: Promise<{ error?: string; mode?: string; saved?: string }>;
 }) {
-  const { error, mode } = await searchParams;
+  const { error, mode, saved } = await searchParams;
   const session = await getSession();
   const signup = mode === "signup";
   const editors = editorEmails();
@@ -61,6 +61,24 @@ export default async function AccountPage({
             <p className="label-ui text-[0.7rem] text-gold-dark">{session.role === "editor" ? "Editor" : "Viewer"}</p>
             <h2 className="mt-2 capitalize">{displayName(session.email, session.name)}</h2>
             <p className="mt-1 text-sm text-berkeley/60">{session.email}</p>
+            {saved === "1" ? <p className="mt-3 text-sm text-gold-dark">Name saved.</p> : null}
+            {error === "name" ? <p className="mt-3 text-sm text-gold-dark">Enter a name.</p> : null}
+            <form action="/api/auth/profile" method="post" className="mt-4 flex flex-wrap items-end gap-2">
+              <label className="min-w-[12rem] flex-1 text-sm">
+                <span className="label-ui text-[0.65rem] text-berkeley/45">Display name</span>
+                <input
+                  name="name"
+                  defaultValue={session.name ?? ""}
+                  placeholder="Name"
+                  className="mt-1 w-full rounded-lg border border-black/15 px-3 py-2"
+                  required
+                  maxLength={40}
+                />
+              </label>
+              <button type="submit" className="label-ui rounded-full bg-berkeley px-4 py-2 text-[0.7rem] text-gold">
+                Save
+              </button>
+            </form>
             <form action="/api/auth/logout" method="post" className="mt-6">
               <button type="submit" className="text-sm text-berkeley/60 hover:underline">
                 Sign out
