@@ -114,11 +114,13 @@ export function SiteHeader({
   role,
   name,
   messages = [],
+  ping = false,
 }: {
   email?: string;
   role?: "editor" | "viewer";
   name?: string;
   messages?: { id: string; title: string; body: string; time: string }[];
+  ping?: boolean;
 }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -165,7 +167,7 @@ export function SiteHeader({
               aria-label="Messages"
             >
               <IconMessages className="h-5 w-5" />
-              {messages.length ? (
+              {ping ? (
                 <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-gold" />
               ) : null}
             </Link>

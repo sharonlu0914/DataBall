@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import { createHmac, timingSafeEqual } from "crypto";
 
 export const SESSION_COOKIE = "databall_session";
+export const HELLO_COOKIE = "databall_hello";
 
 export type Role = "editor" | "viewer";
 

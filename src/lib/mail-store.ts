@@ -6,6 +6,7 @@ export type MailMessage = {
   title: string;
   body: string;
   createdAt: string;
+  read?: boolean;
 };
 
 export type FeedbackReply = {
@@ -20,6 +21,7 @@ export type FeedbackNote = {
   name?: string;
   body: string;
   createdAt: string;
+  read?: boolean;
   replies: FeedbackReply[];
 };
 
@@ -67,6 +69,7 @@ export function addFeedback(input: { email: string; name?: string; body: string 
     name: input.name?.trim() || undefined,
     body: input.body.trim(),
     createdAt: stamp(),
+    read: false,
     replies: [],
   };
   saveFeedback(note);
@@ -85,10 +88,56 @@ export function replyToFeedback(id: string, body: string) {
     title: "Reply from DataBall",
     body: reply.body,
     createdAt: reply.createdAt,
+    read: false,
   });
   return note;
 }
 
 export function displayTime(iso: string) {
   return iso.slice(0, 10);
+}
+
+export type InboxItem = {
+  id: string;
+  title: string;
+  body: string;
+  createdAt: string;
+  unread: boolean;
+  kind: "mail" | "feedback";
+};
+
+export function inboxFor(email: string, editor: boolean): InboxItem[] {
+  const mail: InboxItem[] = messagesFor(email).map((row) => ({
+    id: row.id,
+    title: row.title,
+    body: row.body,
+    createdAt: row.createdAt,
+    unread: row.read !== true,
+    kind: "mail",
+  }));
+  const feedback: InboxItem[] = editor
+    ? allFeedback().map((row) => ({
+        id: row.id,
+        title: `Feedback · ${row.name || row.email}`,
+        body: row.body,
+        createdAt: row.createdAt,
+        unread: row.read !== true,
+        kind: "feedback",
+      }))
+    : [];
+  return [...feedback, ...mail].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+}
+
+export function markInboxRead(email: string, editor: boolean) {
+  const key = email.trim().toLowerCase();
+  writeJsonFile(
+    "data/messages.json",
+    allMessages().map((row) => (row.email === key ? { ...row, read: true } : row)),
+  );
+  if (editor) {
+    writeJsonFile(
+      "data/feedback.json",
+      allFeedback().map((row) => ({ ...row, read: true })),
+    );
+  }
 }

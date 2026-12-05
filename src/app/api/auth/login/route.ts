@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import {
   SESSION_COOKIE,
+  HELLO_COOKIE,
   authPassword,
   isEditorEmail,
   signSession,
@@ -31,10 +32,17 @@ export async function POST(request: Request) {
     role: isEditorEmail(email) ? ("editor" as const) : ("viewer" as const),
     name: user?.name,
   };
-  (await cookies()).set(SESSION_COOKIE, signSession(session), {
+  const jar = await cookies();
+  jar.set(SESSION_COOKIE, signSession(session), {
     httpOnly: true,
     sameSite: "lax",
     path: "/",
+  });
+  jar.set(HELLO_COOKIE, String(Date.now()), {
+    httpOnly: true,
+    sameSite: "lax",
+    path: "/",
+    maxAge: 120,
   });
 
   const dest = next.startsWith("/") ? next : "/account";

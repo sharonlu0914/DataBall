@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { Barlow_Condensed, Source_Sans_3 } from "next/font/google";
+import { cookies } from "next/headers";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
-import { getSession } from "@/lib/auth";
-import { displayTime, messagesFor } from "@/lib/mail-store";
+import { NewMessageToast } from "@/components/NewMessageToast";
+import { getSession, HELLO_COOKIE } from "@/lib/auth";
+import { displayTime, inboxFor } from "@/lib/mail-store";
 import "./globals.css";
 
 const sans = Source_Sans_3({
@@ -27,20 +29,28 @@ export const metadata: Metadata = {
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const session = await getSession();
-  const inbox = session
-    ? messagesFor(session.email).slice(0, 4).map((row) => ({
-        id: row.id,
-        title: row.title,
-        body: row.body,
-        time: displayTime(row.createdAt),
-      }))
-    : [];
+  const items = session ? inboxFor(session.email, session.role === "editor") : [];
+  const inbox = items.slice(0, 4).map((row) => ({
+    id: row.id,
+    title: row.title,
+    body: row.body,
+    time: displayTime(row.createdAt),
+  }));
+  const unread = items.filter((row) => row.unread).length;
+  const hello = session ? (await cookies()).get(HELLO_COOKIE)?.value : undefined;
   return (
     <html lang="en">
       <body
         className={`${sans.variable} ${condensed.variable} flex min-h-full flex-col bg-paper font-sans text-berkeley antialiased`}
       >
-        <SiteHeader email={session?.email} role={session?.role} name={session?.name} messages={inbox} />
+        <SiteHeader
+          email={session?.email}
+          role={session?.role}
+          name={session?.name}
+          messages={inbox}
+          ping={unread > 0}
+        />
+        <NewMessageToast count={unread} token={hello} />
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-10">{children}</main>
         <SiteFooter signedIn={Boolean(session)} />
       </body>

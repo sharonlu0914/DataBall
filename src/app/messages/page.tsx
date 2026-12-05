@@ -1,20 +1,26 @@
 import Link from "next/link";
 import { PageHeader, Card } from "@/components/Ui";
 import { getSession } from "@/lib/auth";
-import { allFeedback, displayTime, messagesFor } from "@/lib/mail-store";
+import { allFeedback, displayTime, inboxFor, markInboxRead, messagesFor } from "@/lib/mail-store";
 import { FeedbackDesk } from "@/components/FeedbackBox";
 
 export default async function MessagesPage() {
   const session = await getSession();
-  const inbox = session ? messagesFor(session.email) : [];
+  if (session) markInboxRead(session.email, session.role === "editor");
+  const inbox = session ? inboxFor(session.email, session.role === "editor") : [];
   const feedback = session?.role === "editor" ? allFeedback() : [];
+  const mail = session ? messagesFor(session.email) : [];
 
   return (
     <div>
       <PageHeader
         kicker="Inbox"
         title="Messages"
-        lede="Match reminders, desk notes, and replies to notes you sent."
+        lede={
+          session?.role === "editor"
+            ? "Feedback from the site and replies in one inbox."
+            : "Match reminders, desk notes, and replies to notes you sent."
+        }
       />
       {!session ? (
         <p className="text-sm text-berkeley/60">
@@ -24,18 +30,14 @@ export default async function MessagesPage() {
           to read your inbox.
         </p>
       ) : (
-        <div className="space-y-10">
-          {session.role === "editor" ? (
-            <section>
-              <h2 className="font-heading mb-3 text-xl">Feedback</h2>
-              <FeedbackDesk notes={feedback} />
-            </section>
-          ) : null}
-          <section>
-            {session.role === "editor" ? <h2 className="font-heading mb-3 text-xl">Your messages</h2> : null}
+        <div className="space-y-8">
+          {session.role === "editor" ? <FeedbackDesk notes={feedback} /> : null}
+          {session.role !== "editor" || mail.length ? (
             <div className="space-y-3">
-              {inbox.length === 0 ? <p className="text-sm text-berkeley/60">No messages yet.</p> : null}
-              {inbox.map((item) => (
+              {inbox.filter((row) => row.kind === "mail").length === 0 && session.role !== "editor" ? (
+                <p className="text-sm text-berkeley/60">No messages yet.</p>
+              ) : null}
+              {mail.map((item) => (
                 <Card key={item.id}>
                   <div className="flex items-start justify-between gap-4">
                     <div>
@@ -49,7 +51,7 @@ export default async function MessagesPage() {
                 </Card>
               ))}
             </div>
-          </section>
+          ) : null}
         </div>
       )}
     </div>
