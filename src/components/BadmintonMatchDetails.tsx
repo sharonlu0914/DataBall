@@ -24,11 +24,11 @@ function WinnerName({ name, winner }: { name: string; winner?: string | null }) 
   return <span className={winner === name ? "text-gold-dark" : "text-berkeley"}>{name}</span>;
 }
 
-function Chevron({ named }: { named: string }) {
+function Chevron({ open }: { open: boolean }) {
   return (
     <svg
       aria-hidden="true"
-      className={`h-3 w-3 shrink-0 text-gold-dark transition-transform duration-200 group-open/${named}:rotate-90`}
+      className={`h-3 w-3 shrink-0 text-gold-dark transition-transform duration-200 ${open ? "rotate-90" : ""}`}
       viewBox="0 0 12 12"
       fill="none"
     >
@@ -96,13 +96,21 @@ function Side({
 }
 
 function EventRow({ match, roster }: { match: BadmintonLeagueMatch; roster: RosterPerson[] }) {
+  const [open, setOpen] = useState(false);
   const empty = !match.winner && match.games.length === 0;
   const score = empty ? "No data yet" : match.games.length ? `${match.gamesWonA}-${match.gamesWonB}` : "No scores yet";
 
   return (
-    <details className="group/event border-b border-black/5 last:border-0">
+    <details
+      className="border-b border-black/5 last:border-0"
+      open={open}
+      onToggle={(event) => {
+        if (event.currentTarget !== event.target) return;
+        setOpen(event.currentTarget.open);
+      }}
+    >
       <summary className="flex cursor-pointer list-none items-center gap-2 px-3 py-3 marker:content-none [&::-webkit-details-marker]:hidden">
-        <Chevron named="event" />
+        <Chevron open={open} />
         <div className="grid min-w-0 flex-1 grid-cols-1 gap-1 sm:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_auto] sm:items-center sm:gap-3">
           <p className="text-sm font-semibold">{eventTitle(match)}</p>
           <p className="min-w-0 break-words text-sm">
@@ -174,7 +182,7 @@ function PairingFolder({
       }}
     >
       <summary className="flex cursor-pointer list-none items-center gap-2 px-4 py-3 marker:content-none [&::-webkit-details-marker]:hidden">
-        <Chevron named="folder" />
+        <Chevron open={open} />
         <div className="flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-2">
           <p className="min-w-0 text-lg">
             <WinnerName name={pairing.teamA} winner={dualWinner} />
@@ -230,9 +238,11 @@ export function BadmintonMatchDetails({
       </section>
       <section className="space-y-5">
         <h2 className="font-heading text-2xl text-berkeley md:text-3xl">Semifinals</h2>
-        {semis.map((pairing) => (
-          <PairingFolder key={pairing.key} pairing={pairing} startOpen roster={roster} />
-        ))}
+        <div className="grid grid-cols-1 items-start gap-6 md:grid-cols-2">
+          {semis.map((pairing) => (
+            <PairingFolder key={pairing.key} pairing={pairing} startOpen roster={roster} />
+          ))}
+        </div>
       </section>
       <section className="space-y-5">
         <h2 className="font-heading text-2xl text-berkeley md:text-3xl">Final</h2>
