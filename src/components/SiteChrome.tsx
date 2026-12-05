@@ -4,12 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Wordmark } from "@/components/Wordmark";
-import { inboxMessages } from "@/lib/inbox";
+import { FeedbackBox } from "@/components/FeedbackBox";
 import { sportNavItems } from "@/lib/sports";
 import { SportIcon } from "@/components/SportIcon";
 import type { Sport } from "@/lib/types";
-
-const inboxPreview = inboxMessages;
 
 const sportsItems = sportNavItems();
 
@@ -115,10 +113,12 @@ export function SiteHeader({
   email,
   role,
   name,
+  messages = [],
 }: {
   email?: string;
   role?: "editor" | "viewer";
   name?: string;
+  messages?: { id: string; title: string; body: string; time: string }[];
 }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -165,7 +165,7 @@ export function SiteHeader({
               aria-label="Messages"
             >
               <IconMessages className="h-5 w-5" />
-              {inboxMessages.length ? (
+              {messages.length ? (
                 <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-gold" />
               ) : null}
             </Link>
@@ -173,10 +173,10 @@ export function SiteHeader({
               <div className="overflow-hidden rounded-xl border border-black/10 bg-white text-berkeley shadow-xl">
                 <p className="label-ui border-b border-black/5 px-3 py-2 text-[0.65rem] text-berkeley/45">Messages</p>
                 <ul>
-                  {inboxPreview.length === 0 ? (
+                  {messages.length === 0 ? (
                     <li className="px-3 py-3 text-sm text-berkeley/55">No messages yet.</li>
                   ) : null}
-                  {inboxPreview.map((item) => (
+                  {messages.map((item) => (
                     <li key={item.id} className="border-b border-black/5 last:border-0">
                       <Link href="/messages" className="block px-3 py-2 hover:bg-paper">
                         <p className="text-sm font-semibold leading-5">{item.title}</p>
@@ -248,13 +248,14 @@ export function SiteHeader({
   );
 }
 
-export function SiteFooter() {
+export function SiteFooter({ signedIn = false }: { signedIn?: boolean }) {
   return (
     <footer className="mt-auto border-t border-gold/20 bg-berkeley text-white/65">
       <div className="mx-auto max-w-6xl px-4 py-8 text-sm">
         <p>
           <span className="text-gold">DataBall</span> — school sports analytics and media.
         </p>
+        <FeedbackBox signedIn={signedIn} />
       </div>
     </footer>
   );

@@ -74,7 +74,7 @@ export function PredictButton({
       type="button"
       disabled={disabled}
       onClick={onClick}
-      className="label-ui mt-4 rounded-full bg-berkeley px-5 py-2 text-[0.75rem] text-gold disabled:cursor-not-allowed disabled:opacity-40"
+      className="label-ui mt-4 rounded-full bg-berkeley px-5 py-2 text-[0.75rem] text-gold transition-transform duration-200 ease-[cubic-bezier(0.34,1.7,0.64,1)] hover:brightness-110 active:scale-90 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:brightness-100 disabled:active:scale-100"
     >
       Predict
     </button>
