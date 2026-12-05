@@ -18,13 +18,29 @@ export function eventValue(team: Team, key: BadmintonEventKey) {
   return typeof value === "number" ? value : null;
 }
 
-export function badmintonGroupTable(teams: Team[]) {
+function headToHead(a: Team, b: Team, games: Match[]) {
+  const match = games.find(
+    (row) =>
+      (row.teamAId === a.id && row.teamBId === b.id) || (row.teamAId === b.id && row.teamBId === a.id),
+  );
+  if (!match) return 0;
+  const winner = matchWinnerId(match);
+  if (winner === a.id) return -1;
+  if (winner === b.id) return 1;
+  return 0;
+}
+
+export function badmintonGroupTable(teams: Team[], games: Match[] = []) {
   const scored = teams.some((team) => eventPointsTotal(team) !== null);
   const rows = [...teams].sort((a, b) => {
     if (!scored) {
       return a.name.localeCompare(b.name);
     }
-    return (eventPointsTotal(b) ?? -1) - (eventPointsTotal(a) ?? -1) || a.name.localeCompare(b.name);
+    return (
+      (eventPointsTotal(b) ?? -1) - (eventPointsTotal(a) ?? -1) ||
+      headToHead(a, b, games) ||
+      a.name.localeCompare(b.name)
+    );
   });
   return rows.map((team, index) => ({
     team,

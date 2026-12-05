@@ -69,8 +69,19 @@ function cell(value: number | null) {
   return value === null ? "—" : value;
 }
 
-function BadmintonGroupTable({ group, teams }: { group: "A" | "B"; teams: Team[] }) {
-  const rows = badmintonGroupTable(teams.filter((team) => team.group === group));
+function BadmintonGroupTable({
+  group,
+  teams,
+  games,
+}: {
+  group: "A" | "B";
+  teams: Team[];
+  games: Match[];
+}) {
+  const rows = badmintonGroupTable(
+    teams.filter((team) => team.group === group),
+    games.filter((match) => match.round === `Group ${group}`),
+  );
   return (
     <section className="space-y-3">
       <h2 className="label-ui text-[0.75rem] text-berkeley/50">Group {group}</h2>
@@ -115,12 +126,14 @@ function BadmintonGroupTable({ group, teams }: { group: "A" | "B"; teams: Team[]
 function BadmintonBracket({
   sport,
   teams,
+  games,
   semis,
   final,
   editor,
 }: {
   sport: Sport;
   teams: Team[];
+  games: Match[];
   semis: Match[];
   final?: Match;
   editor: boolean;
@@ -133,7 +146,7 @@ function BadmintonBracket({
         <PageHeader
           kicker={sportLabel(sport)}
           title="Team League"
-          lede="Each class is a team. Group points come from five events — men's / women's singles and doubles, plus mixed doubles. Top two from each group advance. The final is still open."
+          lede="Each class is a team. Group points come from five events — men's / women's singles and doubles, plus mixed doubles. Top two from each group advance. If two classes are tied on points, the head-to-head result between them decides rank. The final is still open."
         />
         {editor ? (
           <div className="pt-8">
@@ -147,10 +160,13 @@ function BadmintonBracket({
       </p>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <BadmintonGroupTable group="A" teams={teams} />
-        <BadmintonGroupTable group="B" teams={teams} />
+        <BadmintonGroupTable group="A" teams={teams} games={games} />
+        <BadmintonGroupTable group="B" teams={teams} games={games} />
       </div>
       <p className="text-center text-sm text-gold-dark">Top two from each group advance</p>
+      <p className="text-center text-sm text-berkeley/60">
+        Tied on points: rank follows the match between those two classes.
+      </p>
 
       {editor ? <BadmintonPointsEditor teams={teams} /> : null}
 
@@ -193,7 +209,7 @@ export default async function BracketPage({ params }: Props) {
 
   if (sport === "badminton") {
     return (
-      <BadmintonBracket sport={sport} teams={teams} semis={semis} final={final} editor={editor} />
+      <BadmintonBracket sport={sport} teams={teams} games={games} semis={semis} final={final} editor={editor} />
     );
   }
 
