@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="420" viewBox="0 0 860 420">
+<rect width="100%" height="100%" fill="#f7f3ea"/>
+<text x="56" y="24" font-family="system-ui" font-size="16" fill="#003262">Plain Elo</text>
+<line x1="56" y1="388.2" x2="720" y2="388.2" stroke="#003262" stroke-opacity="0.08"/>
+<text x="48" y="392.2" text-anchor="end" font-size="11" fill="#003262" font-family="system-ui">1420</text>
+<line x1="56" y1="319.4" x2="720" y2="319.4" stroke="#003262" stroke-opacity="0.08"/>
+<text x="48" y="323.4" text-anchor="end" font-size="11" fill="#003262" font-family="system-ui">1460</text>
+<line x1="56" y1="250.7" x2="720" y2="250.7" stroke="#003262" stroke-opacity="0.08"/>
+<text x="48" y="254.7" text-anchor="end" font-size="11" fill="#003262" font-family="system-ui">1500</text>
+<line x1="56" y1="181.9" x2="720" y2="181.9" stroke="#003262" stroke-opacity="0.08"/>
+<text x="48" y="185.9" text-anchor="end" font-size="11" fill="#003262" font-family="system-ui">1540</text>
+<line x1="56" y1="113.2" x2="720" y2="113.2" stroke="#003262" stroke-opacity="0.08"/>
+<text x="48" y="117.2" text-anchor="end" font-size="11" fill="#003262" font-family="system-ui">1580</text>
+<line x1="56" y1="44.4" x2="720" y2="44.4" stroke="#003262" stroke-opacity="0.08"/>
+<text x="48" y="48.4" text-anchor="end" font-size="11" fill="#003262" font-family="system-ui">1620</text>
+<text x="56.0" y="402" text-anchor="middle" font-size="10" fill="#003262" font-family="system-ui">Start</text>
+<text x="222.0" y="402" text-anchor="middle" font-size="10" fill="#003262" font-family="system-ui">Group period 1</text>
+<text x="388.0" y="402" text-anchor="middle" font-size="10" fill="#003262" font-family="system-ui">Group period 2</text>
+<text x="554.0" y="402" text-anchor="middle" font-size="10" fill="#003262" font-family="system-ui">Group period 3</text>
+<text x="720.0" y="402" text-anchor="middle" font-size="10" fill="#003262" font-family="system-ui">Semifinals</text>
+<polyline fill="none" stroke="#003262" stroke-width="2.2" points="56.0,250.7 222.0,271.3 388.0,329.6 554.0,329.6 720.0,329.6"/>
+<text x="728" y="333.6" font-size="12" fill="#003262" font-family="system-ui">G10C1</text>
+<polyline fill="none" stroke="#FDB515" stroke-width="2.2" points="56.0,250.7 222.0,250.7 388.0,233.6 554.0,294.9 720.0,299.7"/>
+<text x="728" y="303.7" font-size="12" fill="#FDB515" font-family="system-ui">G10C2</text>
+<polyline fill="none" stroke="#2D6A4F" stroke-width="2.2" points="56.0,250.7 222.0,230.0 388.0,230.0 554.0,202.9 720.0,198.0"/>
+<text x="728" y="202.0" font-size="12" fill="#2D6A4F" font-family="system-ui">G11C1</text>
+<polyline fill="none" stroke="#C4820E" stroke-width="2.2" points="56.0,250.7 222.0,230.0 388.0,230.0 554.0,168.8 720.0,74.4"/>
+<text x="728" y="78.4" font-size="12" fill="#C4820E" font-family="system-ui">G11C2</text>
+<polyline fill="none" stroke="#6C4C9F" stroke-width="2.2" points="56.0,250.7 222.0,250.7 388.0,192.4 554.0,219.5 720.0,313.9"/>
+<text x="728" y="317.9" font-size="12" fill="#6C4C9F" font-family="system-ui">G12C1</text>
+<polyline fill="none" stroke="#8C1515" stroke-width="2.2" points="56.0,250.7 222.0,271.3 388.0,288.4 554.0,288.4 720.0,288.4"/>
+<text x="728" y="292.4" font-size="12" fill="#8C1515" font-family="system-ui">G12C2</text>
+</svg>
