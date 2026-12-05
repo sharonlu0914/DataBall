@@ -33,6 +33,16 @@ export type SchoolClass = {
   grade: number;
 };
 
+export const BADMINTON_EVENTS = [
+  { key: "ms", label: "MS", full: "Men's singles" },
+  { key: "ws", label: "WS", full: "Women's singles" },
+  { key: "md", label: "MD", full: "Men's doubles" },
+  { key: "wd", label: "WD", full: "Women's doubles" },
+  { key: "xd", label: "XD", full: "Mixed doubles" },
+] as const;
+
+export type BadmintonEventKey = (typeof BADMINTON_EVENTS)[number]["key"];
+
 export type Team = {
   id: string;
   sport: Sport;
@@ -40,6 +50,7 @@ export type Team = {
   name: string;
   playerIds: string[];
   group?: "A" | "B";
+  eventPoints?: Partial<Record<BadmintonEventKey, number>>;
 };
 
 export type Match = {
@@ -51,6 +62,7 @@ export type Match = {
   teamBId: string;
   scoreA: number | null;
   scoreB: number | null;
+  winnerId?: string;
   videoUrl?: string;
   notes?: string;
   boxScore?: { playerId: string; label: string; value: number }[];

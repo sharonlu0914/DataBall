@@ -1,1 +1,8 @@
-[]
+[
+  { "id": "bd-g10c1", "sport": "badminton", "classId": "g10c1", "name": "G10C1", "playerIds": [], "group": "A" },
+  { "id": "bd-g11c1", "sport": "badminton", "classId": "g11c1", "name": "G11C1", "playerIds": [], "group": "A" },
+  { "id": "bd-g12c1", "sport": "badminton", "classId": "g12c1", "name": "G12C1", "playerIds": [], "group": "A" },
+  { "id": "bd-g10c2", "sport": "badminton", "classId": "g10c2", "name": "G10C2", "playerIds": [], "group": "B" },
+  { "id": "bd-g11c2", "sport": "badminton", "classId": "g11c2", "name": "G11C2", "playerIds": [], "group": "B" },
+  { "id": "bd-g12c2", "sport": "badminton", "classId": "g12c2", "name": "G12C2", "playerIds": [], "group": "B" }
+]

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { isSport, sportLabel } from "@/lib/sports";
+import { matchWinnerId } from "@/lib/badminton";
 import { getMatch, getTeam, getPlayer, allPlayers } from "@/data/queries";
 import { Card, PageHeader } from "@/components/Ui";
 import { VideoEmbed } from "@/lib/media";
@@ -24,6 +25,7 @@ export default async function MatchPage({ params }: Props) {
   const a = getTeam(match.teamAId);
   const b = getTeam(match.teamBId);
   const editor = await isEditor();
+  const winnerId = matchWinnerId(match);
   const players = allPlayers()
     .filter((p) => p.sports.includes(sport))
     .map((p) => ({ id: p.id, name: p.name }));
@@ -33,7 +35,7 @@ export default async function MatchPage({ params }: Props) {
       <PageHeader
         kicker={`${sportLabel(sport)} · ${match.round}`}
         title={`${a?.name ?? "Team"} vs ${b?.name ?? "Team"}`}
-        lede={match.date}
+        lede={match.date || undefined}
       />
       <Card className="flex items-center justify-center gap-10 text-center">
         <div>
@@ -50,6 +52,9 @@ export default async function MatchPage({ params }: Props) {
           <p className="mt-2 text-4xl font-semibold">{match.scoreB ?? "–"}</p>
         </div>
       </Card>
+      {winnerId ? (
+        <p className="text-center font-heading text-2xl">{getTeam(winnerId)?.name} advances</p>
+      ) : null}
       {match.notes ? <p className="max-w-2xl leading-7">{match.notes}</p> : null}
       {match.boxScore && match.boxScore.length > 0 ? (
         <Card>

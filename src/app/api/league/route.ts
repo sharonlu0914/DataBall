@@ -21,6 +21,15 @@ export async function POST(request: Request) {
   };
 
   if (body.team && isSport(body.team.sport)) {
+    const events = body.team.eventPoints;
+    const eventPoints =
+      events && typeof events === "object"
+        ? Object.fromEntries(
+            Object.entries(events).flatMap(([key, value]) =>
+              typeof value === "number" && Number.isFinite(value) ? [[key, value]] : [],
+            ),
+          )
+        : undefined;
     const team: Team = {
       id: body.team.id || `${body.team.sport}-${body.team.classId}-${Date.now().toString().slice(-4)}`,
       sport: body.team.sport,
@@ -28,6 +37,7 @@ export async function POST(request: Request) {
       name: body.team.name,
       playerIds: body.team.playerIds ?? [],
       group: body.team.group === "B" ? "B" : "A",
+      ...(eventPoints ? { eventPoints } : {}),
     };
     saveTeam(team);
     return NextResponse.json({ team });

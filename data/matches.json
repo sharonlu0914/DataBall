@@ -1,1 +1,36 @@
-[]
+[
+  {
+    "id": "bd-sf1",
+    "sport": "badminton",
+    "round": "Semifinal",
+    "date": "",
+    "teamAId": "bd-g11c1",
+    "teamBId": "bd-g10c2",
+    "scoreA": null,
+    "scoreB": null,
+    "winnerId": "bd-g11c1",
+    "notes": "G11C1 advanced. Event scores TBD."
+  },
+  {
+    "id": "bd-sf2",
+    "sport": "badminton",
+    "round": "Semifinal",
+    "date": "",
+    "teamAId": "bd-g12c1",
+    "teamBId": "bd-g11c2",
+    "scoreA": null,
+    "scoreB": null,
+    "winnerId": "bd-g11c2",
+    "notes": "G11C2 advanced. Event scores TBD."
+  },
+  {
+    "id": "bd-final",
+    "sport": "badminton",
+    "round": "Final",
+    "date": "",
+    "teamAId": "bd-g11c1",
+    "teamBId": "bd-g11c2",
+    "scoreA": null,
+    "scoreB": null
+  }
+]

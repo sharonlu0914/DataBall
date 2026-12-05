@@ -63,9 +63,12 @@ export function statsForSport(sport: Sport) {
 }
 
 export function saveTeam(team: Team) {
-  const extra = allTeams().filter((row) => row.id !== team.id);
-  extra.unshift(team);
-  writeJsonFile("data/teams.json", extra);
+  const extra = allTeams();
+  const index = extra.findIndex((row) => row.id === team.id);
+  const next = index >= 0 ? { ...extra[index], ...team } : team;
+  const rows = extra.filter((row) => row.id !== team.id);
+  rows.unshift(next);
+  writeJsonFile("data/teams.json", rows);
 }
 
 export function saveMatch(match: Match) {
