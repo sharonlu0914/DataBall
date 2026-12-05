@@ -1,15 +1,87 @@
 [
   {
+    "id": "bd-ga-g10c1-g11c1",
+    "sport": "badminton",
+    "round": "Group A",
+    "date": "",
+    "teamAId": "bd-g10c1",
+    "teamBId": "bd-g11c1",
+    "scoreA": 2,
+    "scoreB": 3,
+    "winnerId": "bd-g11c1",
+    "notes": "Rubbers: G11C1 MS/WS/MD, G10C1 WD/XD."
+  },
+  {
+    "id": "bd-ga-g10c1-g12c1",
+    "sport": "badminton",
+    "round": "Group A",
+    "date": "",
+    "teamAId": "bd-g10c1",
+    "teamBId": "bd-g12c1",
+    "scoreA": 1,
+    "scoreB": 4,
+    "winnerId": "bd-g12c1",
+    "notes": "Rubbers: G12C1 MS/WS/MD/XD, G10C1 WD."
+  },
+  {
+    "id": "bd-ga-g11c1-g12c1",
+    "sport": "badminton",
+    "round": "Group A",
+    "date": "",
+    "teamAId": "bd-g11c1",
+    "teamBId": "bd-g12c1",
+    "scoreA": 3,
+    "scoreB": 2,
+    "winnerId": "bd-g11c1",
+    "notes": "Rubbers: G11C1 WS/MD/XD, G12C1 MS/WD."
+  },
+  {
+    "id": "bd-gb-g11c2-g12c2",
+    "sport": "badminton",
+    "round": "Group B",
+    "date": "",
+    "teamAId": "bd-g11c2",
+    "teamBId": "bd-g12c2",
+    "scoreA": 3,
+    "scoreB": 2,
+    "winnerId": "bd-g11c2",
+    "notes": "Rubbers: G11C2 MS/MD/XD, G12C2 WS/WD."
+  },
+  {
+    "id": "bd-gb-g10c2-g12c2",
+    "sport": "badminton",
+    "round": "Group B",
+    "date": "",
+    "teamAId": "bd-g10c2",
+    "teamBId": "bd-g12c2",
+    "scoreA": 3,
+    "scoreB": 2,
+    "winnerId": "bd-g10c2",
+    "notes": "Rubbers: G10C2 MS/MD/XD, G12C2 WS/WD."
+  },
+  {
+    "id": "bd-gb-g10c2-g11c2",
+    "sport": "badminton",
+    "round": "Group B",
+    "date": "",
+    "teamAId": "bd-g10c2",
+    "teamBId": "bd-g11c2",
+    "scoreA": 1,
+    "scoreB": 4,
+    "winnerId": "bd-g11c2",
+    "notes": "Rubbers: G11C2 MS/WS/MD/XD, G10C2 WD."
+  },
+  {
     "id": "bd-sf1",
     "sport": "badminton",
     "round": "Semifinal",
     "date": "",
     "teamAId": "bd-g11c1",
     "teamBId": "bd-g10c2",
-    "scoreA": null,
-    "scoreB": null,
+    "scoreA": 3,
+    "scoreB": 2,
     "winnerId": "bd-g11c1",
-    "notes": "G11C1 advanced. Event scores TBD."
+    "notes": "G11C1 3–2. MS/WS/WD to G11C1; MD/XD to G10C2."
   },
   {
     "id": "bd-sf2",
@@ -18,10 +90,10 @@
     "date": "",
     "teamAId": "bd-g12c1",
     "teamBId": "bd-g11c2",
-    "scoreA": null,
-    "scoreB": null,
+    "scoreA": 0,
+    "scoreB": 5,
     "winnerId": "bd-g11c2",
-    "notes": "G11C2 advanced. Event scores TBD."
+    "notes": "G11C2 5–0 in MS/WS/MD/WD/XD."
   },
   {
     "id": "bd-final",
