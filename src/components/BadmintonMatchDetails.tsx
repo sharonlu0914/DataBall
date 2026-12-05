@@ -89,7 +89,10 @@ function PairingFolder({ pairing, defaultOpen }: { pairing: BadmintonPairing; de
     : null;
 
   return (
-    <details defaultOpen={defaultOpen} className="overflow-hidden rounded-xl border border-berkeley/10 bg-white">
+    <details
+      className="overflow-hidden rounded-xl border border-berkeley/10 bg-white"
+      {...(defaultOpen ? { open: true } : {})}
+    >
       <summary className="cursor-pointer list-none px-4 py-3 marker:content-none [&::-webkit-details-marker]:hidden">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <p className="min-w-0 text-lg">
