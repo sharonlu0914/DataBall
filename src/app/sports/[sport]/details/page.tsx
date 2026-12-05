@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { isSport, sportLabel } from "@/lib/sports";
 import { PageHeader } from "@/components/Ui";
 import { BadmintonMatchDetails, BadmintonMatchDetailsEmpty } from "@/components/BadmintonMatchDetails";
+import { allPlayers } from "@/data/queries";
 import { allBadmintonLeagueMatches, badmintonPairings } from "@/lib/badminton-matches";
 
 type Props = { params: Promise<{ sport: string }> };
@@ -25,7 +26,14 @@ export default async function MatchDetailsPage({ params }: Props) {
         title="Match details"
         lede="Every rubber in the class badminton league, grouped by stage and dual meet."
       />
-      {pairings.length ? <BadmintonMatchDetails pairings={pairings} /> : <BadmintonMatchDetailsEmpty />}
+      {pairings.length ? (
+        <BadmintonMatchDetails
+          pairings={pairings}
+          roster={allPlayers().map((row) => ({ id: row.id, name: row.name }))}
+        />
+      ) : (
+        <BadmintonMatchDetailsEmpty />
+      )}
     </div>
   );
 }

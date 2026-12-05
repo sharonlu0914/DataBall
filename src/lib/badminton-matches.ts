@@ -40,11 +40,6 @@ export function eventTitle(match: BadmintonLeagueMatch) {
   return match.eventLabel || BADMINTON_EVENTS.find((row) => row.key === match.event)?.full || match.event;
 }
 
-export function playerLine(names: string[]) {
-  const filled = names.map((name) => name.trim()).filter(Boolean);
-  return filled.length ? filled.join(", ") : "To be filled";
-}
-
 function pairingKey(match: BadmintonLeagueMatch) {
   return `${match.stage}|${match.group ?? ""}|${match.teamA}|${match.teamB}`;
 }
