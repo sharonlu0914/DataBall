@@ -60,18 +60,42 @@ function Dropdown({
 }) {
   return (
     <div className="group relative">
-      <span className={`${active ? navActive : navClass} inline-flex cursor-default items-center gap-1 py-2`}>
+      <span className={`${active ? navActive : navClass} inline-flex cursor-default items-center gap-1.5 py-2`}>
         {label}
-        <span aria-hidden="true" className="text-[0.65rem]">
-          ▾
-        </span>
+        <svg
+          aria-hidden="true"
+          className="h-2.5 w-2.5 text-gold/80 transition duration-200 group-hover:rotate-180"
+          viewBox="0 0 12 8"
+          fill="none"
+        >
+          <path d="M1.5 1.75 6 6.25 10.5 1.75" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
       </span>
-      <div className="flex flex-col gap-2 pl-3 md:absolute md:left-0 md:top-full md:z-50 md:hidden md:min-w-[13rem] md:border md:border-gold/25 md:bg-berkeley md:p-3 md:pl-3 md:shadow-lg md:group-hover:flex md:group-focus-within:flex">
+      <div className="mt-1 flex flex-col gap-0.5 pl-2 md:hidden">
         {items.map((item) => (
-          <Link key={item.href} href={item.href} className={`${navClass} py-1`} onClick={onNavigate}>
+          <Link
+            key={item.href}
+            href={item.href}
+            className={`${navClass} rounded-full px-3 py-1.5 hover:bg-white/10`}
+            onClick={onNavigate}
+          >
             {item.label}
           </Link>
         ))}
+      </div>
+      <div className="invisible absolute left-1/2 top-full z-50 hidden min-w-[12.75rem] -translate-x-1/2 pt-2 opacity-0 transition duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 md:block">
+        <div className="rounded-2xl border border-gold/20 bg-[#062a52]/95 p-1.5 shadow-[0_16px_40px_rgba(0,20,40,0.35)] ring-1 ring-white/5 backdrop-blur-md">
+          {items.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={`${navClass} block rounded-xl px-3.5 py-2.5 tracking-[0.12em] hover:bg-white/10 hover:text-gold`}
+              onClick={onNavigate}
+            >
+              {item.label}
+            </Link>
+          ))}
+        </div>
       </div>
     </div>
   );
