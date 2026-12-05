@@ -250,11 +250,12 @@ export function SiteHeader({
 
 export function SiteFooter({ signedIn = false }: { signedIn?: boolean }) {
   return (
-    <footer className="mt-auto border-t border-gold/20 bg-berkeley text-white/65">
-      <div className="mx-auto max-w-6xl px-4 py-8 text-sm">
-        <p>
-          <span className="text-gold">DataBall</span> — school sports analytics and media.
-        </p>
+    <footer className="mt-auto border-t border-gold/20 bg-berkeley text-white">
+      <div className="mx-auto max-w-6xl px-4 py-12">
+        <Link href="/" className="inline-block text-[2.35rem] leading-none text-gold md:text-[2.75rem]">
+          <Wordmark />
+        </Link>
+        <p className="mt-3 text-sm text-white/70">school sports analytics and media</p>
         <FeedbackBox signedIn={signedIn} />
       </div>
     </footer>

@@ -32,7 +32,7 @@ export function FeedbackBox({ signedIn }: { signedIn: boolean }) {
     <>
       <button
         type="button"
-        className="mt-3 text-gold hover:underline"
+        className="mt-6 inline-flex min-h-12 min-w-[16rem] items-center justify-center bg-gold px-10 py-3 font-heading text-xl tracking-wide text-berkeley transition hover:bg-white"
         onClick={() => {
           setOpen(true);
           setSent(false);
