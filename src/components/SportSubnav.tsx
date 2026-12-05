@@ -11,6 +11,7 @@ export function SportSubnav({ sport }: { sport: Sport }) {
   const items = [
     { href: base, label: "Overview" },
     { href: `${base}/bracket`, label: "Bracket" },
+    ...(sport === "badminton" ? [{ href: `${base}/details`, label: "Match details" }] : []),
     { href: `${base}/elo`, label: "Elo" },
     { href: `${base}/rankings`, label: "Rankings" },
     { href: `${base}/stats`, label: "Stats" },

@@ -1,0 +1,1122 @@
+[
+  {
+    "id": "G-A-01",
+    "stage": "group",
+    "group": "A",
+    "period": 1,
+    "teamA": "G10C1",
+    "teamB": "G11C1",
+    "event": "ms",
+    "eventLabel": "Men's singles",
+    "games": [],
+    "gamesWonA": 0,
+    "gamesWonB": 0,
+    "winner": "G11C1",
+    "playersA": [],
+    "playersB": [],
+    "note": "",
+    "uncertain": false
+  },
+  {
+    "id": "G-A-02",
+    "stage": "group",
+    "group": "A",
+    "period": 1,
+    "teamA": "G10C1",
+    "teamB": "G11C1",
+    "event": "ws",
+    "eventLabel": "Women's singles",
+    "games": [],
+    "gamesWonA": 0,
+    "gamesWonB": 0,
+    "winner": "G11C1",
+    "playersA": [],
+    "playersB": [],
+    "note": "",
+    "uncertain": false
+  },
+  {
+    "id": "G-A-03",
+    "stage": "group",
+    "group": "A",
+    "period": 1,
+    "teamA": "G10C1",
+    "teamB": "G11C1",
+    "event": "md",
+    "eventLabel": "Men's doubles",
+    "games": [],
+    "gamesWonA": 0,
+    "gamesWonB": 0,
+    "winner": "G11C1",
+    "playersA": [],
+    "playersB": [],
+    "note": "",
+    "uncertain": false
+  },
+  {
+    "id": "G-A-04",
+    "stage": "group",
+    "group": "A",
+    "period": 1,
+    "teamA": "G10C1",
+    "teamB": "G11C1",
+    "event": "wd",
+    "eventLabel": "Women's doubles",
+    "games": [],
+    "gamesWonA": 0,
+    "gamesWonB": 0,
+    "winner": "G10C1",
+    "playersA": [],
+    "playersB": [],
+    "note": "",
+    "uncertain": false
+  },
+  {
+    "id": "G-A-05",
+    "stage": "group",
+    "group": "A",
+    "period": 1,
+    "teamA": "G10C1",
+    "teamB": "G11C1",
+    "event": "xd",
+    "eventLabel": "Mixed doubles",
+    "games": [],
+    "gamesWonA": 0,
+    "gamesWonB": 0,
+    "winner": "G10C1",
+    "playersA": [],
+    "playersB": [],
+    "note": "",
+    "uncertain": false
+  },
+  {
+    "id": "G-A-06",
+    "stage": "group",
+    "group": "A",
+    "period": 2,
+    "teamA": "G10C1",
+    "teamB": "G12C1",
+    "event": "ms",
+    "eventLabel": "Men's singles",
+    "games": [
+      {
+        "a": 2,
+        "b": 11
+      },
+      {
+        "a": 6,
+        "b": 11
+      }
+    ],
+    "gamesWonA": 0,
+    "gamesWonB": 2,
+    "winner": "G12C1",
+    "playersA": [],
+    "playersB": [],
+    "note": "",
+    "uncertain": false
+  },
+  {
+    "id": "G-A-07",
+    "stage": "group",
+    "group": "A",
+    "period": 2,
+    "teamA": "G10C1",
+    "teamB": "G12C1",
+    "event": "ws",
+    "eventLabel": "Women's singles",
+    "games": [
+      {
+        "a": 11,
+        "b": 9
+      },
+      {
+        "a": 9,
+        "b": 11
+      },
+      {
+        "a": 8,
+        "b": 11
+      }
+    ],
+    "gamesWonA": 1,
+    "gamesWonB": 2,
+    "winner": "G12C1",
+    "playersA": [],
+    "playersB": [],
+    "note": "",
+    "uncertain": false
+  },
+  {
+    "id": "G-A-08",
+    "stage": "group",
+    "group": "A",
+    "period": 2,
+    "teamA": "G10C1",
+    "teamB": "G12C1",
+    "event": "md",
+    "eventLabel": "Men's doubles",
+    "games": [
+      {
+        "a": 7,
+        "b": 11
+      },
+      {
+        "a": 9,
+        "b": 11
+      }
+    ],
+    "gamesWonA": 0,
+    "gamesWonB": 2,
+    "winner": "G12C1",
+    "playersA": [],
+    "playersB": [],
+    "note": "",
+    "uncertain": false
+  },
+  {
+    "id": "G-A-09",
+    "stage": "group",
+    "group": "A",
+    "period": 2,
+    "teamA": "G10C1",
+    "teamB": "G12C1",
+    "event": "wd",
+    "eventLabel": "Women's doubles",
+    "games": [
+      {
+        "a": 11,
+        "b": 3
+      },
+      {
+        "a": 11,
+        "b": 9
+      }
+    ],
+    "gamesWonA": 2,
+    "gamesWonB": 0,
+    "winner": "G10C1",
+    "playersA": [],
+    "playersB": [],
+    "note": "",
+    "uncertain": false
+  },
+  {
+    "id": "G-A-10",
+    "stage": "group",
+    "group": "A",
+    "period": 2,
+    "teamA": "G10C1",
+    "teamB": "G12C1",
+    "event": "xd",
+    "eventLabel": "Mixed doubles",
+    "games": [
+      {
+        "a": 7,
+        "b": 11
+      },
+      {
+        "a": 11,
+        "b": 8
+      },
+      {
+        "a": 10,
+        "b": 12
+      }
+    ],
+    "gamesWonA": 1,
+    "gamesWonB": 2,
+    "winner": "G12C1",
+    "playersA": [],
+    "playersB": [],
+    "note": "",
+    "uncertain": false
+  },
+  {
+    "id": "G-A-11",
+    "stage": "group",
+    "group": "A",
+    "period": 3,
+    "teamA": "G11C1",
+    "teamB": "G12C1",
+    "event": "ms",
+    "eventLabel": "Men's singles",
+    "games": [
+      {
+        "a": 12,
+        "b": 10
+      },
+      {
+        "a": 9,
+        "b": 11
+      },
+      {
+        "a": 4,
+        "b": 11
+      }
+    ],
+    "gamesWonA": 1,
+    "gamesWonB": 2,
+    "winner": "G12C1",
+    "playersA": [],
+    "playersB": [],
+    "note": "",
+    "uncertain": false
+  },
+  {
+    "id": "G-A-12",
+    "stage": "group",
+    "group": "A",
+    "period": 3,
+    "teamA": "G11C1",
+    "teamB": "G12C1",
+    "event": "ws",
+    "eventLabel": "Women's singles",
+    "games": [
+      {
+        "a": 11,
+        "b": 4
+      },
+      {
+        "a": 11,
+        "b": 9
+      }
+    ],
+    "gamesWonA": 2,
+    "gamesWonB": 0,
+    "winner": "G11C1",
+    "playersA": [],
+    "playersB": [],
+    "note": "",
+    "uncertain": false
+  },
+  {
+    "id": "G-A-13",
+    "stage": "group",
+    "group": "A",
+    "period": 3,
+    "teamA": "G11C1",
+    "teamB": "G12C1",
+    "event": "md",
+    "eventLabel": "Men's doubles",
+    "games": [
+      {
+        "a": 11,
+        "b": 6
+      },
+      {
+        "a": 11,
+        "b": 5
+      }
+    ],
+    "gamesWonA": 2,
+    "gamesWonB": 0,
+    "winner": "G11C1",
+    "playersA": [],
+    "playersB": [],
+    "note": "",
+    "uncertain": false
+  },
+  {
+    "id": "G-A-14",
+    "stage": "group",
+    "group": "A",
+    "period": 3,
+    "teamA": "G11C1",
+    "teamB": "G12C1",
+    "event": "wd",
+    "eventLabel": "Women's doubles",
+    "games": [
+      {
+        "a": 8,
+        "b": 11
+      },
+      {
+        "a": 8,
+        "b": 11
+      }
+    ],
+    "gamesWonA": 0,
+    "gamesWonB": 2,
+    "winner": "G12C1",
+    "playersA": [],
+    "playersB": [],
+    "note": "",
+    "uncertain": false
+  },
+  {
+    "id": "G-A-15",
+    "stage": "group",
+    "group": "A",
+    "period": 3,
+    "teamA": "G11C1",
+    "teamB": "G12C1",
+    "event": "xd",
+    "eventLabel": "Mixed doubles",
+    "games": [
+      {
+        "a": 11,
+        "b": 8
+      },
+      {
+        "a": 11,
+        "b": 9
+      }
+    ],
+    "gamesWonA": 2,
+    "gamesWonB": 0,
+    "winner": "G11C1",
+    "playersA": [],
+    "playersB": [],
+    "note": "",
+    "uncertain": false
+  },
+  {
+    "id": "G-B-01",
+    "stage": "group",
+    "group": "B",
+    "period": 3,
+    "teamA": "G10C2",
+    "teamB": "G11C2",
+    "event": "ms",
+    "eventLabel": "Men's singles",
+    "games": [
+      {
+        "a": 7,
+        "b": 11
+      },
+      {
+        "a": 9,
+        "b": 11
+      }
+    ],
+    "gamesWonA": 0,
+    "gamesWonB": 2,
+    "winner": "G11C2",
+    "playersA": [],
+    "playersB": [],
+    "note": "",
+    "uncertain": false
+  },
+  {
+    "id": "G-B-02",
+    "stage": "group",
+    "group": "B",
+    "period": 3,
+    "teamA": "G10C2",
+    "teamB": "G11C2",
+    "event": "ws",
+    "eventLabel": "Women's singles",
+    "games": [
+      {
+        "a": 6,
+        "b": 11
+      },
+      {
+        "a": 5,
+        "b": 11
+      }
+    ],
+    "gamesWonA": 0,
+    "gamesWonB": 2,
+    "winner": "G11C2",
+    "playersA": [],
+    "playersB": [],
+    "note": "",
+    "uncertain": false
+  },
+  {
+    "id": "G-B-03",
+    "stage": "group",
+    "group": "B",
+    "period": 3,
+    "teamA": "G10C2",
+    "teamB": "G11C2",
+    "event": "md",
+    "eventLabel": "Men's doubles",
+    "games": [
+      {
+        "a": 6,
+        "b": 11
+      },
+      {
+        "a": 11,
+        "b": 2
+      },
+      {
+        "a": 9,
+        "b": 11
+      }
+    ],
+    "gamesWonA": 1,
+    "gamesWonB": 2,
+    "winner": "G11C2",
+    "playersA": [],
+    "playersB": [],
+    "note": "",
+    "uncertain": false
+  },
+  {
+    "id": "G-B-04",
+    "stage": "group",
+    "group": "B",
+    "period": 3,
+    "teamA": "G10C2",
+    "teamB": "G11C2",
+    "event": "wd",
+    "eventLabel": "Women's doubles",
+    "games": [
+      {
+        "a": 11,
+        "b": 3
+      },
+      {
+        "a": 11,
+        "b": 6
+      }
+    ],
+    "gamesWonA": 2,
+    "gamesWonB": 0,
+    "winner": "G10C2",
+    "playersA": [],
+    "playersB": [],
+    "note": "",
+    "uncertain": false
+  },
+  {
+    "id": "G-B-05",
+    "stage": "group",
+    "group": "B",
+    "period": 3,
+    "teamA": "G10C2",
+    "teamB": "G11C2",
+    "event": "xd",
+    "eventLabel": "Mixed doubles",
+    "games": [
+      {
+        "a": 8,
+        "b": 11
+      },
+      {
+        "a": 11,
+        "b": 9
+      },
+      {
+        "a": 3,
+        "b": 11
+      }
+    ],
+    "gamesWonA": 1,
+    "gamesWonB": 2,
+    "winner": "G11C2",
+    "playersA": [],
+    "playersB": [],
+    "note": "",
+    "uncertain": false
+  },
+  {
+    "id": "G-B-06",
+    "stage": "group",
+    "group": "B",
+    "period": 2,
+    "teamA": "G10C2",
+    "teamB": "G12C2",
+    "event": "ms",
+    "eventLabel": "Men's singles",
+    "games": [
+      {
+        "a": 11,
+        "b": 8
+      },
+      {
+        "a": 11,
+        "b": 5
+      }
+    ],
+    "gamesWonA": 2,
+    "gamesWonB": 0,
+    "winner": "G10C2",
+    "playersA": [],
+    "playersB": [],
+    "note": "",
+    "uncertain": false
+  },
+  {
+    "id": "G-B-07",
+    "stage": "group",
+    "group": "B",
+    "period": 2,
+    "teamA": "G10C2",
+    "teamB": "G12C2",
+    "event": "ws",
+    "eventLabel": "Women's singles",
+    "games": [
+      {
+        "a": 12,
+        "b": 14
+      },
+      {
+        "a": 5,
+        "b": 11
+      }
+    ],
+    "gamesWonA": 0,
+    "gamesWonB": 2,
+    "winner": "G12C2",
+    "playersA": [],
+    "playersB": [],
+    "note": "",
+    "uncertain": false
+  },
+  {
+    "id": "G-B-08",
+    "stage": "group",
+    "group": "B",
+    "period": 2,
+    "teamA": "G10C2",
+    "teamB": "G12C2",
+    "event": "md",
+    "eventLabel": "Men's doubles",
+    "games": [
+      {
+        "a": 6,
+        "b": 11
+      },
+      {
+        "a": 11,
+        "b": 7
+      },
+      {
+        "a": 11,
+        "b": 5
+      }
+    ],
+    "gamesWonA": 2,
+    "gamesWonB": 1,
+    "winner": "G10C2",
+    "playersA": [],
+    "playersB": [],
+    "note": "",
+    "uncertain": false
+  },
+  {
+    "id": "G-B-09",
+    "stage": "group",
+    "group": "B",
+    "period": 2,
+    "teamA": "G10C2",
+    "teamB": "G12C2",
+    "event": "wd",
+    "eventLabel": "Women's doubles",
+    "games": [
+      {
+        "a": 10,
+        "b": 12
+      },
+      {
+        "a": 9,
+        "b": 11
+      }
+    ],
+    "gamesWonA": 0,
+    "gamesWonB": 2,
+    "winner": "G12C2",
+    "playersA": [],
+    "playersB": [],
+    "note": "",
+    "uncertain": false
+  },
+  {
+    "id": "G-B-10",
+    "stage": "group",
+    "group": "B",
+    "period": 2,
+    "teamA": "G10C2",
+    "teamB": "G12C2",
+    "event": "xd",
+    "eventLabel": "Mixed doubles",
+    "games": [
+      {
+        "a": 11,
+        "b": 3
+      },
+      {
+        "a": 11,
+        "b": 6
+      }
+    ],
+    "gamesWonA": 2,
+    "gamesWonB": 0,
+    "winner": "G10C2",
+    "playersA": [],
+    "playersB": [],
+    "note": "",
+    "uncertain": false
+  },
+  {
+    "id": "G-B-11",
+    "stage": "group",
+    "group": "B",
+    "period": 1,
+    "teamA": "G11C2",
+    "teamB": "G12C2",
+    "event": "ms",
+    "eventLabel": "Men's singles",
+    "games": [],
+    "gamesWonA": 0,
+    "gamesWonB": 0,
+    "winner": "G11C2",
+    "playersA": [],
+    "playersB": [],
+    "note": "",
+    "uncertain": false
+  },
+  {
+    "id": "G-B-12",
+    "stage": "group",
+    "group": "B",
+    "period": 1,
+    "teamA": "G11C2",
+    "teamB": "G12C2",
+    "event": "ws",
+    "eventLabel": "Women's singles",
+    "games": [],
+    "gamesWonA": 0,
+    "gamesWonB": 0,
+    "winner": "G12C2",
+    "playersA": [],
+    "playersB": [],
+    "note": "",
+    "uncertain": false
+  },
+  {
+    "id": "G-B-13",
+    "stage": "group",
+    "group": "B",
+    "period": 1,
+    "teamA": "G11C2",
+    "teamB": "G12C2",
+    "event": "md",
+    "eventLabel": "Men's doubles",
+    "games": [],
+    "gamesWonA": 0,
+    "gamesWonB": 0,
+    "winner": "G11C2",
+    "playersA": [],
+    "playersB": [],
+    "note": "",
+    "uncertain": false
+  },
+  {
+    "id": "G-B-14",
+    "stage": "group",
+    "group": "B",
+    "period": 1,
+    "teamA": "G11C2",
+    "teamB": "G12C2",
+    "event": "wd",
+    "eventLabel": "Women's doubles",
+    "games": [],
+    "gamesWonA": 0,
+    "gamesWonB": 0,
+    "winner": "G12C2",
+    "playersA": [],
+    "playersB": [],
+    "note": "",
+    "uncertain": false
+  },
+  {
+    "id": "G-B-15",
+    "stage": "group",
+    "group": "B",
+    "period": 1,
+    "teamA": "G11C2",
+    "teamB": "G12C2",
+    "event": "xd",
+    "eventLabel": "Mixed doubles",
+    "games": [],
+    "gamesWonA": 0,
+    "gamesWonB": 0,
+    "winner": "G11C2",
+    "playersA": [],
+    "playersB": [],
+    "note": "",
+    "uncertain": false
+  },
+  {
+    "id": "SF-01",
+    "stage": "semifinal",
+    "group": null,
+    "period": null,
+    "teamA": "G10C2",
+    "teamB": "G11C1",
+    "event": "ms",
+    "eventLabel": "Men's singles",
+    "games": [
+      {
+        "a": 9,
+        "b": 11
+      },
+      {
+        "a": 7,
+        "b": 11
+      }
+    ],
+    "gamesWonA": 0,
+    "gamesWonB": 2,
+    "winner": "G11C1",
+    "playersA": [],
+    "playersB": [],
+    "note": "",
+    "uncertain": false
+  },
+  {
+    "id": "SF-02",
+    "stage": "semifinal",
+    "group": null,
+    "period": null,
+    "teamA": "G10C2",
+    "teamB": "G11C1",
+    "event": "ws",
+    "eventLabel": "Women's singles",
+    "games": [
+      {
+        "a": 7,
+        "b": 11
+      },
+      {
+        "a": 6,
+        "b": 11
+      }
+    ],
+    "gamesWonA": 0,
+    "gamesWonB": 2,
+    "winner": "G11C1",
+    "playersA": [],
+    "playersB": [],
+    "note": "",
+    "uncertain": false
+  },
+  {
+    "id": "SF-03",
+    "stage": "semifinal",
+    "group": null,
+    "period": null,
+    "teamA": "G10C2",
+    "teamB": "G11C1",
+    "event": "md",
+    "eventLabel": "Men's doubles",
+    "games": [
+      {
+        "a": 11,
+        "b": 4
+      },
+      {
+        "a": 11,
+        "b": 5
+      }
+    ],
+    "gamesWonA": 2,
+    "gamesWonB": 0,
+    "winner": "G10C2",
+    "playersA": [],
+    "playersB": [],
+    "note": "",
+    "uncertain": false
+  },
+  {
+    "id": "SF-04",
+    "stage": "semifinal",
+    "group": null,
+    "period": null,
+    "teamA": "G10C2",
+    "teamB": "G11C1",
+    "event": "wd",
+    "eventLabel": "Women's doubles",
+    "games": [
+      {
+        "a": 11,
+        "b": 3
+      },
+      {
+        "a": 7,
+        "b": 11
+      },
+      {
+        "a": 8,
+        "b": 11
+      }
+    ],
+    "gamesWonA": 1,
+    "gamesWonB": 2,
+    "winner": "G11C1",
+    "playersA": [],
+    "playersB": [],
+    "note": "",
+    "uncertain": false
+  },
+  {
+    "id": "SF-05",
+    "stage": "semifinal",
+    "group": null,
+    "period": null,
+    "teamA": "G10C2",
+    "teamB": "G11C1",
+    "event": "xd",
+    "eventLabel": "Mixed doubles",
+    "games": [
+      {
+        "a": 8,
+        "b": 11
+      },
+      {
+        "a": 11,
+        "b": 5
+      },
+      {
+        "a": 11,
+        "b": 7
+      }
+    ],
+    "gamesWonA": 2,
+    "gamesWonB": 1,
+    "winner": "G10C2",
+    "playersA": [],
+    "playersB": [],
+    "note": "",
+    "uncertain": false
+  },
+  {
+    "id": "SF-06",
+    "stage": "semifinal",
+    "group": null,
+    "period": null,
+    "teamA": "G11C2",
+    "teamB": "G12C1",
+    "event": "ms",
+    "eventLabel": "Men's singles",
+    "games": [
+      {
+        "a": 11,
+        "b": 9
+      },
+      {
+        "a": 11,
+        "b": 5
+      }
+    ],
+    "gamesWonA": 2,
+    "gamesWonB": 0,
+    "winner": "G11C2",
+    "playersA": [],
+    "playersB": [],
+    "note": "",
+    "uncertain": false
+  },
+  {
+    "id": "SF-07",
+    "stage": "semifinal",
+    "group": null,
+    "period": null,
+    "teamA": "G11C2",
+    "teamB": "G12C1",
+    "event": "ws",
+    "eventLabel": "Women's singles",
+    "games": [
+      {
+        "a": 7,
+        "b": 11
+      },
+      {
+        "a": 11,
+        "b": 3
+      },
+      {
+        "a": 11,
+        "b": 6
+      }
+    ],
+    "gamesWonA": 2,
+    "gamesWonB": 1,
+    "winner": "G11C2",
+    "playersA": [],
+    "playersB": [],
+    "note": "",
+    "uncertain": false
+  },
+  {
+    "id": "SF-08",
+    "stage": "semifinal",
+    "group": null,
+    "period": null,
+    "teamA": "G11C2",
+    "teamB": "G12C1",
+    "event": "md",
+    "eventLabel": "Men's doubles",
+    "games": [
+      {
+        "a": 11,
+        "b": 9
+      },
+      {
+        "a": 11,
+        "b": 6
+      }
+    ],
+    "gamesWonA": 2,
+    "gamesWonB": 0,
+    "winner": "G11C2",
+    "playersA": [],
+    "playersB": [],
+    "note": "",
+    "uncertain": false
+  },
+  {
+    "id": "SF-09",
+    "stage": "semifinal",
+    "group": null,
+    "period": null,
+    "teamA": "G11C2",
+    "teamB": "G12C1",
+    "event": "wd",
+    "eventLabel": "Women's doubles",
+    "games": [
+      {
+        "a": 6,
+        "b": 11
+      },
+      {
+        "a": 11,
+        "b": 9
+      },
+      {
+        "a": 11,
+        "b": 7
+      }
+    ],
+    "gamesWonA": 2,
+    "gamesWonB": 1,
+    "winner": "G11C2",
+    "playersA": [],
+    "playersB": [],
+    "note": "",
+    "uncertain": false
+  },
+  {
+    "id": "SF-10",
+    "stage": "semifinal",
+    "group": null,
+    "period": null,
+    "teamA": "G11C2",
+    "teamB": "G12C1",
+    "event": "xd",
+    "eventLabel": "Mixed doubles",
+    "games": [
+      {
+        "a": 11,
+        "b": 9
+      },
+      {
+        "a": 11,
+        "b": 2
+      }
+    ],
+    "gamesWonA": 2,
+    "gamesWonB": 0,
+    "winner": "G11C2",
+    "playersA": [],
+    "playersB": [],
+    "note": "",
+    "uncertain": false
+  },
+  {
+    "id": "F-01",
+    "stage": "final",
+    "group": null,
+    "period": null,
+    "teamA": "G11C1",
+    "teamB": "G11C2",
+    "event": "ms",
+    "eventLabel": "Men's singles",
+    "games": [],
+    "gamesWonA": 0,
+    "gamesWonB": 0,
+    "winner": null,
+    "playersA": [],
+    "playersB": [],
+    "note": "",
+    "uncertain": false
+  },
+  {
+    "id": "F-02",
+    "stage": "final",
+    "group": null,
+    "period": null,
+    "teamA": "G11C1",
+    "teamB": "G11C2",
+    "event": "ws",
+    "eventLabel": "Women's singles",
+    "games": [],
+    "gamesWonA": 0,
+    "gamesWonB": 0,
+    "winner": null,
+    "playersA": [],
+    "playersB": [],
+    "note": "",
+    "uncertain": false
+  },
+  {
+    "id": "F-03",
+    "stage": "final",
+    "group": null,
+    "period": null,
+    "teamA": "G11C1",
+    "teamB": "G11C2",
+    "event": "md",
+    "eventLabel": "Men's doubles",
+    "games": [],
+    "gamesWonA": 0,
+    "gamesWonB": 0,
+    "winner": null,
+    "playersA": [],
+    "playersB": [],
+    "note": "",
+    "uncertain": false
+  },
+  {
+    "id": "F-04",
+    "stage": "final",
+    "group": null,
+    "period": null,
+    "teamA": "G11C1",
+    "teamB": "G11C2",
+    "event": "wd",
+    "eventLabel": "Women's doubles",
+    "games": [],
+    "gamesWonA": 0,
+    "gamesWonB": 0,
+    "winner": null,
+    "playersA": [],
+    "playersB": [],
+    "note": "",
+    "uncertain": false
+  },
+  {
+    "id": "F-05",
+    "stage": "final",
+    "group": null,
+    "period": null,
+    "teamA": "G11C1",
+    "teamB": "G11C2",
+    "event": "xd",
+    "eventLabel": "Mixed doubles",
+    "games": [],
+    "gamesWonA": 0,
+    "gamesWonB": 0,
+    "winner": null,
+    "playersA": [],
+    "playersB": [],
+    "note": "",
+    "uncertain": false
+  }
+]
