@@ -1,8 +1,12 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import type { Sport } from "@/lib/types";
 import { sportLabel } from "@/lib/sports";
 
 export function SportSubnav({ sport }: { sport: Sport }) {
+  const pathname = usePathname();
   const base = `/sports/${sport}`;
   const items = [
     { href: base, label: "Overview" },
@@ -15,15 +19,22 @@ export function SportSubnav({ sport }: { sport: Sport }) {
   ];
   return (
     <div className="mb-8 flex flex-wrap gap-2">
-      {items.map((item) => (
-        <Link
-          key={item.href}
-          href={item.href}
-          className="label-ui rounded-full border border-black/10 bg-white px-3 py-1.5 text-[0.7rem] text-berkeley/80 hover:border-gold hover:text-berkeley"
-        >
-          {item.label}
-        </Link>
-      ))}
+      {items.map((item) => {
+        const active = item.href === base ? pathname === base : pathname.startsWith(item.href);
+        return (
+          <Link
+            key={item.href}
+            href={item.href}
+            className={`label-ui rounded-full px-3 py-1.5 text-[0.7rem] ${
+              active
+                ? "border-2 border-gold bg-gold/20 text-berkeley"
+                : "border border-black/10 bg-white text-berkeley/80 hover:border-gold hover:text-berkeley"
+            }`}
+          >
+            {item.label}
+          </Link>
+        );
+      })}
       <span className="label-ui self-center text-[0.7rem] text-berkeley/40">{sportLabel(sport)}</span>
     </div>
   );
