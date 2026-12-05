@@ -22,12 +22,6 @@ export const sportMeta: Record<
     blurb: "Pitch-side results, Elo form, and knockout paths.",
     accent: "#003262",
   },
-  volleyball: {
-    label: "Volleyball",
-    short: "VB",
-    blurb: "Set scores, standings, and gym-night highlights.",
-    accent: "#3B7EA1",
-  },
   ultimate: {
     label: "Frisbee",
     short: "FRIS",
@@ -49,7 +43,7 @@ export function shortTeamName(name: string) {
 }
 
 export function sportNavItems() {
-  return SPORTS.map((sport) => ({ href: `/sports/${sport}`, label: sportMeta[sport].label }));
+  return SPORTS.map((sport) => ({ href: `/sports/${sport}`, label: sportMeta[sport].label, sport }));
 }
 
 export function sportBracketLinks() {

@@ -6,6 +6,8 @@ import { useState } from "react";
 import { Wordmark } from "@/components/Wordmark";
 import { inboxMessages } from "@/lib/inbox";
 import { sportNavItems } from "@/lib/sports";
+import { SportIcon } from "@/components/SportIcon";
+import type { Sport } from "@/lib/types";
 
 const inboxPreview = inboxMessages;
 
@@ -54,10 +56,18 @@ function Dropdown({
   onNavigate,
 }: {
   label: string;
-  items: { href: string; label: string }[];
+  items: { href: string; label: string; sport?: Sport }[];
   active: boolean;
   onNavigate: () => void;
 }) {
+  function Item({ item }: { item: { href: string; label: string; sport?: Sport } }) {
+    return (
+      <>
+        {item.sport ? <SportIcon sport={item.sport} /> : null}
+        {item.label}
+      </>
+    );
+  }
   return (
     <div className="group relative">
       <span className={`${active ? navActive : navClass} inline-flex cursor-default items-center gap-1.5 py-2`}>
@@ -76,10 +86,10 @@ function Dropdown({
           <Link
             key={item.href}
             href={item.href}
-            className={`${navClass} rounded-full px-3 py-1.5 hover:bg-white/10`}
+            className={`${navClass} inline-flex items-center gap-2 rounded-full px-3 py-1.5 hover:bg-white/10`}
             onClick={onNavigate}
           >
-            {item.label}
+            <Item item={item} />
           </Link>
         ))}
       </div>
@@ -89,10 +99,10 @@ function Dropdown({
             <Link
               key={item.href}
               href={item.href}
-              className={`${navClass} block rounded-xl px-3.5 py-2.5 tracking-[0.12em] hover:bg-white/10 hover:text-gold`}
+              className={`${navClass} flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 tracking-[0.12em] hover:bg-white/10 hover:text-gold`}
               onClick={onNavigate}
             >
-              {item.label}
+              <Item item={item} />
             </Link>
           ))}
         </div>

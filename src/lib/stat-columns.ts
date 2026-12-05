@@ -60,14 +60,6 @@ const SOCCER_COLUMNS: StatColumn[] = [
   { key: "sog", label: "SOG", kind: "dec" },
 ];
 
-const VOLLEYBALL_COLUMNS: StatColumn[] = [
-  { key: "gp", label: "GP", kind: "int" },
-  { key: "kills", label: "K", kind: "dec" },
-  { key: "assists", label: "A", kind: "dec" },
-  { key: "digs", label: "DIG", kind: "dec" },
-  { key: "aces", label: "ACE", kind: "dec" },
-];
-
 const ULTIMATE_COLUMNS: StatColumn[] = [
   { key: "gp", label: "GP", kind: "int" },
   { key: "goals", label: "G", kind: "dec" },
@@ -79,7 +71,6 @@ export function columnsForSport(sport: Sport): StatColumn[] {
   if (sport === "badminton") return BADMINTON_COLUMNS;
   if (sport === "basketball") return BASKETBALL_COLUMNS;
   if (sport === "soccer") return SOCCER_COLUMNS;
-  if (sport === "volleyball") return VOLLEYBALL_COLUMNS;
   return ULTIMATE_COLUMNS;
 }
 

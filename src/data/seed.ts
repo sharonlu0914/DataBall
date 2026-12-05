@@ -20,7 +20,6 @@ export const rankingsBySport: Record<Sport, RankingRow[]> = {
   badminton: [],
   basketball: [],
   soccer: [],
-  volleyball: [],
   ultimate: [],
 };
 export const news: NewsPost[] = [];
