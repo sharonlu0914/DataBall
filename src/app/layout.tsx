@@ -30,13 +30,15 @@ export const metadata: Metadata = {
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const session = await getSession();
   const items = session ? inboxFor(session.email, session.role === "editor") : [];
+  const unreadItems = items.filter((row) => row.unread);
   const inbox = items.slice(0, 4).map((row) => ({
     id: row.id,
     title: row.title,
     body: row.body,
     time: displayTime(row.createdAt),
+    unread: row.unread,
   }));
-  const unread = items.filter((row) => row.unread).length;
+  const unread = unreadItems.length;
   const hello = session ? (await cookies()).get(HELLO_COOKIE)?.value : undefined;
   return (
     <html lang="en">
@@ -50,7 +52,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           messages={inbox}
           ping={unread > 0}
         />
-        <NewMessageToast count={unread} token={hello} />
+        <NewMessageToast count={unread} ids={unreadItems.map((row) => row.id)} token={hello} />
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-10">{children}</main>
         <SiteFooter signedIn={Boolean(session)} />
       </body>

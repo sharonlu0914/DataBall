@@ -32,14 +32,18 @@ export function FeedbackBox({ signedIn }: { signedIn: boolean }) {
     <>
       <button
         type="button"
-        className="mt-6 inline-flex min-h-12 min-w-[16rem] items-center justify-center bg-gold px-10 py-3 font-heading text-xl tracking-wide text-berkeley transition-colors duration-700 ease-out hover:bg-white"
+        className="group relative mt-6 inline-flex min-h-12 min-w-[16rem] items-center justify-center overflow-hidden bg-gold px-10 py-3 font-heading text-xl tracking-wide text-berkeley"
         onClick={() => {
           setOpen(true);
           setSent(false);
           setError("");
         }}
       >
-        Contact us
+        <span
+          aria-hidden="true"
+          className="absolute inset-0 origin-right scale-x-0 bg-white transition-transform duration-700 ease-in-out group-hover:scale-x-100"
+        />
+        <span className="relative">Contact us</span>
       </button>
       {open ? (
         <div

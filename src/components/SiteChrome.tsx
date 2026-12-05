@@ -119,7 +119,7 @@ export function SiteHeader({
   email?: string;
   role?: "editor" | "viewer";
   name?: string;
-  messages?: { id: string; title: string; body: string; time: string }[];
+  messages?: { id: string; title: string; body: string; time: string; unread?: boolean }[];
   ping?: boolean;
 }) {
   const pathname = usePathname();
@@ -181,8 +181,14 @@ export function SiteHeader({
                   {messages.map((item) => (
                     <li key={item.id} className="border-b border-black/5 last:border-0">
                       <Link href="/messages" className="block px-3 py-2 hover:bg-paper">
-                        <p className="text-sm font-semibold leading-5">{item.title}</p>
-                        <p className="mt-0.5 line-clamp-2 text-xs text-berkeley/55">{item.body}</p>
+                        <p
+                          className={`text-sm font-semibold leading-5 ${item.unread ? "text-gold-dark" : "text-black"}`}
+                        >
+                          {item.title}
+                        </p>
+                        <p className={`mt-0.5 line-clamp-2 text-xs ${item.unread ? "text-gold-dark/80" : "text-black/55"}`}>
+                          {item.body}
+                        </p>
                       </Link>
                     </li>
                   ))}
@@ -257,7 +263,7 @@ export function SiteFooter({ signedIn = false }: { signedIn?: boolean }) {
         <Link href="/" className="inline-block text-[2.35rem] leading-none text-gold md:text-[2.75rem]">
           <Wordmark />
         </Link>
-        <p className="mt-3 text-sm text-white/70">school sports analytics and media</p>
+        <p className="mt-3 text-sm italic text-white/70">School sports analytics and media</p>
         <FeedbackBox signedIn={signedIn} />
       </div>
     </footer>

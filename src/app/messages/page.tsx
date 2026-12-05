@@ -3,6 +3,7 @@ import { PageHeader, Card } from "@/components/Ui";
 import { getSession } from "@/lib/auth";
 import { allFeedback, displayTime, inboxFor, markInboxRead, messagesFor } from "@/lib/mail-store";
 import { FeedbackDesk } from "@/components/FeedbackBox";
+import { InboxSeen } from "@/components/InboxSeen";
 
 export default async function MessagesPage() {
   const session = await getSession();
@@ -31,6 +32,7 @@ export default async function MessagesPage() {
         </p>
       ) : (
         <div className="space-y-8">
+          <InboxSeen />
           {session.role === "editor" ? <FeedbackDesk notes={feedback} /> : null}
           {session.role !== "editor" || mail.length ? (
             <div className="space-y-3">
