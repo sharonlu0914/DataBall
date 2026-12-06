@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync } from "fs";
 import path from "path";
-import { computeLeagueStats } from "../src/lib/badminton-league-stats.ts";
+import { computeLeagueStats } from "../src/lib/badminton-league-stats";
 
 const root = path.join(import.meta.dirname, "..");
 const matches = JSON.parse(readFileSync(path.join(root, "data/badminton-matches.json"), "utf8"));
