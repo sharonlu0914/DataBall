@@ -21,7 +21,7 @@ function StoryCard({
   return (
     <Card className={tall ? "flex h-full flex-col overflow-hidden p-0" : ""}>
       {post.coverUrl ? (
-        <Link href={`/news/${post.slug}`} className={tall ? "block" : ""}>
+        <Link href={`/news/${post.slug}`} className={tall ? "relative block" : "block"}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={post.coverUrl}
@@ -32,19 +32,34 @@ function StoryCard({
                 : "mb-4 max-h-56 w-full rounded-lg object-cover"
             }
           />
+          {tall ? (
+            <div className="absolute inset-x-0 top-0 bg-gradient-to-b from-black/70 via-black/25 to-transparent px-5 pb-16 pt-5">
+              <p className="label-ui text-[0.7rem] text-white/80">
+                {post.date}
+                {post.sport ? ` · ${sportLabel(post.sport)}` : ""}
+              </p>
+              <h2 className="mt-2 text-3xl text-white drop-shadow">
+                {post.title}
+              </h2>
+            </div>
+          ) : null}
         </Link>
       ) : null}
       <div className={tall ? "flex flex-1 flex-col p-5" : ""}>
-        <p className="label-ui text-[0.7rem] text-berkeley/50">
-          {post.date}
-          {post.sport ? ` · ${sportLabel(post.sport)}` : ""}
-        </p>
-        <h2 className={`mt-2 ${tall ? "text-3xl" : "text-2xl"}`}>
-          <Link href={`/news/${post.slug}`} className="hover:text-gold-dark">
-            {post.title}
-          </Link>
-        </h2>
-        <p className="mt-2 text-berkeley/70">{post.excerpt}</p>
+        {tall ? null : (
+          <>
+            <p className="label-ui text-[0.7rem] text-berkeley/50">
+              {post.date}
+              {post.sport ? ` · ${sportLabel(post.sport)}` : ""}
+            </p>
+            <h2 className="mt-2 text-2xl">
+              <Link href={`/news/${post.slug}`} className="hover:text-gold-dark">
+                {post.title}
+              </Link>
+            </h2>
+          </>
+        )}
+        <p className={tall ? "text-berkeley/70" : "mt-2 text-berkeley/70"}>{post.excerpt}</p>
         {editor ? (
           <div className="mt-3 flex gap-4">
             <Link href={`/news/${post.slug}`} className="text-sm hover:underline">

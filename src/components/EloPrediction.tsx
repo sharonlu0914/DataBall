@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { HomeMatchCard } from "@/lib/types";
-import { sportLabel } from "@/lib/sports";
+import { expectedScore, predictionTake } from "@/lib/elo";
 
 export function EloOutcome({
   nameA,
@@ -94,52 +94,87 @@ export function PredictButton({
   );
 }
 
-export function EloPickInner({ matches }: { matches: HomeMatchCard[] }) {
-  const pool = [...matches].sort((a, b) => {
-    const openA = a.scoreA == null ? 0 : 1;
-    const openB = b.scoreA == null ? 0 : 1;
-    return openA - openB || b.date.localeCompare(a.date);
-  });
-  const [id, setId] = useState(pool[0]?.id ?? "");
-  const [revealed, setRevealed] = useState(false);
-  const match = pool.find((row) => row.id === id);
+function sidesFromMatches(matches: HomeMatchCard[]) {
+  const map = new Map<string, { id: string; name: string; elo: number }>();
+  for (const match of matches) {
+    map.set(match.teamAId, { id: match.teamAId, name: match.teamAName, elo: match.eloA });
+    map.set(match.teamBId, { id: match.teamBId, name: match.teamBName, elo: match.eloB });
+  }
+  return [...map.values()].sort((a, b) => a.name.localeCompare(b.name));
+}
 
-  if (pool.length === 0) {
-    return <p className="text-sm text-berkeley/55">No matches to predict yet.</p>;
+export function EloPickInner({ matches }: { matches: HomeMatchCard[] }) {
+  const sides = sidesFromMatches(matches);
+  const [idA, setIdA] = useState(sides[0]?.id ?? "");
+  const [idB, setIdB] = useState(sides[1]?.id ?? sides[0]?.id ?? "");
+  const [revealed, setRevealed] = useState(false);
+  const a = sides.find((row) => row.id === idA);
+  const b = sides.find((row) => row.id === idB);
+  const ready = Boolean(a && b && a.id !== b.id);
+  const pctA = a && b ? expectedScore(a.elo, b.elo) : 0.5;
+
+  if (sides.length < 2) {
+    return <p className="text-sm text-berkeley/55">Need two classes on the board to predict.</p>;
   }
 
   return (
     <div>
-      <label className="text-sm">
-        <span className="label-ui text-[0.65rem] text-berkeley/45">Match</span>
-        <select
-          className="mt-1 w-full rounded-lg border border-berkeley/15 px-3 py-2"
-          value={id}
-          onChange={(event) => {
-            setId(event.target.value);
-            setRevealed(false);
-          }}
-        >
-          {pool.map((row) => (
-            <option key={row.id} value={row.id}>
-              {sportLabel(row.sport)} · {row.teamAName} vs {row.teamBName} ({row.date})
-            </option>
-          ))}
-        </select>
-      </label>
-      <PredictButton disabled={!match || revealed} onClick={() => setRevealed(true)} />
-      {revealed && match ? (
-        <EloOutcome
-          nameA={match.teamAName}
-          nameB={match.teamBName}
-          pctA={match.pctA}
-          pctB={match.pctB}
-          eloA={match.eloA}
-          eloB={match.eloB}
-          comment={match.comment}
-        />
+      <div className="grid items-end gap-3 sm:grid-cols-[1fr_auto_1fr]">
+        <label className="text-sm">
+          <span className="label-ui text-[0.65rem] text-berkeley/45">Class one</span>
+          <select
+            className="mt-1 w-full rounded-lg border border-berkeley/15 px-3 py-2"
+            value={idA}
+            onChange={(event) => {
+              setIdA(event.target.value);
+              setRevealed(false);
+            }}
+          >
+            {sides.map((row) => (
+              <option key={row.id} value={row.id}>
+                {row.name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <p className="label-ui hidden pb-3 text-center text-[0.7rem] text-berkeley/35 sm:block">VS</p>
+        <label className="text-sm">
+          <span className="label-ui text-[0.65rem] text-berkeley/45">Class two</span>
+          <select
+            className="mt-1 w-full rounded-lg border border-berkeley/15 px-3 py-2"
+            value={idB}
+            onChange={(event) => {
+              setIdB(event.target.value);
+              setRevealed(false);
+            }}
+          >
+            {sides.map((row) => (
+              <option key={`b-${row.id}`} value={row.id}>
+                {row.name}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+      {ready ? (
+        <>
+          <PredictButton disabled={revealed} onClick={() => setRevealed(true)} />
+          {revealed && a && b ? (
+            <EloOutcome
+              nameA={a.name}
+              nameB={b.name}
+              pctA={pctA}
+              pctB={1 - pctA}
+              eloA={a.elo}
+              eloB={b.elo}
+              comment={predictionTake({ nameA: a.name, nameB: b.name, pctA })}
+            />
+          ) : (
+            <p className="mt-3 text-sm text-berkeley/50">Pick two classes, then hit Predict.</p>
+          )}
+        </>
       ) : (
-        <p className="mt-3 text-sm text-berkeley/50">Choose a match, then hit Predict.</p>
+        <p className="mt-4 text-sm text-berkeley/50">Pick two different classes.</p>
       )}
     </div>
   );
