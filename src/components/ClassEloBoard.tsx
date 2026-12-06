@@ -103,25 +103,6 @@ export function ClassEloBoard({
 
   return (
     <div className="space-y-10">
-      <Card className="max-w-3xl text-sm leading-7 text-berkeley/75">
-        <p>
-          Every class starts at <span className="font-mono text-berkeley">{params.init}</span>. After each rubber
-          with a winner, rating moves by K × (actual − expected). Expected chance is{" "}
-          <span className="font-mono text-[0.8rem]">1 / (1 + 10^((opp − own) / {params.scale}))</span>
-          . K is <span className="font-mono text-berkeley">{params.k}</span>, so a coin-flip rubber is about{" "}
-          {params.k / 2} points.
-        </p>
-        <p className="mt-3">
-          Margin Elo uses the same expected score, then scales the update by{" "}
-          <span className="font-mono text-[0.8rem]">
-            ln(1 + min(point gap, {params.margin_cap})) / ln(1 + {params.ref_margin})
-          </span>
-          . An 11–3 (gap 8) counts as a full update; a 12–10 counts less; a blowout above{" "}
-          {params.margin_cap} rally points is capped. Unplayed or winner-only rubbers skip the margin term.
-          The path walks group periods in order, then the knockout.
-        </p>
-      </Card>
-
       <div className="flex flex-wrap gap-2">
         {(
           [
@@ -270,6 +251,25 @@ export function ClassEloBoard({
           )}
         </Card>
       </section>
+
+      <Card className="max-w-3xl text-sm leading-7 text-berkeley/75">
+        <p>
+          Every class starts at <span className="font-mono text-berkeley">{params.init}</span>. After each rubber
+          with a winner, rating moves by K × (actual − expected). Expected chance is{" "}
+          <span className="font-mono text-[0.8rem]">1 / (1 + 10^((opp − own) / {params.scale}))</span>
+          . K is <span className="font-mono text-berkeley">{params.k}</span>, so a coin-flip rubber is about{" "}
+          {params.k / 2} points.
+        </p>
+        <p className="mt-3">
+          Margin Elo uses the same expected score, then scales the update by{" "}
+          <span className="font-mono text-[0.8rem]">
+            ln(1 + min(point gap, {params.margin_cap})) / ln(1 + {params.ref_margin})
+          </span>
+          . An 11–3 (gap 8) counts as a full update; a 12–10 counts less; a blowout above{" "}
+          {params.margin_cap} rally points is capped. Unplayed or winner-only rubbers skip the margin term.
+          The path walks group periods in order, then the knockout.
+        </p>
+      </Card>
     </div>
   );
 }
