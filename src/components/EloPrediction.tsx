@@ -69,12 +69,25 @@ export function PredictButton({
   disabled?: boolean;
   onClick: () => void;
 }) {
+  const [squish, setSquish] = useState(false);
+
+  function press() {
+    if (disabled || squish) return;
+    setSquish(true);
+    window.setTimeout(() => {
+      setSquish(false);
+      onClick();
+    }, 140);
+  }
+
   return (
     <button
       type="button"
       disabled={disabled}
-      onClick={onClick}
-      className="label-ui mt-4 rounded-full bg-berkeley px-5 py-2 text-[0.75rem] text-gold transition-transform duration-200 ease-[cubic-bezier(0.34,1.7,0.64,1)] hover:brightness-110 active:scale-90 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:brightness-100 disabled:active:scale-100"
+      onClick={press}
+      className={`label-ui mt-4 rounded-full bg-berkeley px-5 py-2 text-[0.75rem] text-gold will-change-transform transition-transform duration-300 ease-[cubic-bezier(0.34,1.7,0.64,1)] hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:brightness-100 ${
+        squish ? "scale-90" : "scale-100"
+      }`}
     >
       Predict
     </button>
