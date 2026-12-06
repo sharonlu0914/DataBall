@@ -26,7 +26,7 @@ export default async function EloPage({ params }: Props) {
         <PageHeader
           kicker={sportLabel(sport)}
           title="Elo"
-          lede="Class ratings from every rubber in Match details. Plain Elo first; Margin Elo weighs blowouts. Predict uses the current board."
+          lede="Class ratings from every scored rubber. Plain Elo treats each win the same; Margin Elo weighs the rally gap. Predict uses the live board."
         />
         <ClassEloBoard file={classRatings} records={rubberRecords()} />
       </div>

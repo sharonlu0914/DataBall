@@ -16,23 +16,34 @@ function classHref(code: string) {
 function Chart({ history, focus }: { history: RatingBranch["history"]; focus: string | null }) {
   const teams = Object.keys(history[0]?.ratings ?? {}).sort();
   if (teams.length === 0 || history.length < 2) return null;
-  const w = 860;
-  const h = 320;
-  const padL = 48;
-  const padR = 72;
+  const padL = 42;
+  const padR = 56;
   const padT = 16;
-  const padB = 36;
+  const padB = 30;
+  const step = 62;
+  const w = padL + Math.max(history.length - 1, 1) * step + padR;
+  const h = Math.max(w, 360);
   const values = history.flatMap((snap) => teams.map((t) => snap.ratings[t]));
-  const lo = Math.min(...values) - 20;
-  const hi = Math.max(...values) + 20;
+  const lo = Math.floor((Math.min(...values) - 20) / 10) * 10;
+  const hi = Math.ceil((Math.max(...values) + 20) / 10) * 10;
   const x = (i: number) => padL + (i * (w - padL - padR)) / Math.max(1, history.length - 1);
   const y = (v: number) => padT + ((hi - v) / (hi - lo)) * (h - padT - padB);
   const order = focus ? [...teams.filter((t) => t !== focus), focus] : teams;
+  const ticks = 4;
+  const tickVals = Array.from({ length: ticks + 1 }, (_, i) => lo + ((hi - lo) * i) / ticks);
 
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} className="h-auto w-full" role="img" aria-label="Elo over time">
+    <svg viewBox={`0 0 ${w} ${h}`} className="h-full w-full" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Elo over time">
+      {tickVals.map((val) => (
+        <g key={val}>
+          <line x1={padL} x2={w - padR} y1={y(val)} y2={y(val)} stroke="#003262" strokeOpacity="0.08" />
+          <text x={padL - 8} y={y(val) + 4} textAnchor="end" className="fill-berkeley/45" fontSize="11">
+            {Math.round(val)}
+          </text>
+        </g>
+      ))}
       {history.map((snap, i) => (
-        <text key={snap.round} x={x(i)} y={h - 8} textAnchor="middle" className="fill-berkeley/50" fontSize="10">
+        <text key={snap.round} x={x(i)} y={h - 8} textAnchor="middle" className="fill-berkeley/55" fontSize="11">
           {snap.label.replace("Group period ", "P")}
         </text>
       ))}
@@ -46,14 +57,14 @@ function Chart({ history, focus }: { history: RatingBranch["history"]; focus: st
             <polyline
               fill="none"
               stroke={COLORS[ti % COLORS.length]}
-              strokeWidth={focus === team ? 3.6 : 2.2}
+              strokeWidth={focus === team ? 3.4 : 2.4}
               points={pts}
             />
             <text
-              x={w - padR + 8}
+              x={w - padR + 6}
               y={y(last) + 4}
-              fontSize={focus === team ? 13 : 11}
-              fontWeight={focus === team ? 700 : 400}
+              fontSize={focus === team ? 13 : 12}
+              fontWeight={focus === team ? 700 : 500}
               fill={COLORS[ti % COLORS.length]}
             >
               {team}
@@ -88,8 +99,29 @@ export function ClassEloBoard({
   const eloB = last[predB] ?? file.params.init;
   const pctA = expectedScore(eloA, eloB, scale);
 
+  const params = file.params;
+
   return (
     <div className="space-y-10">
+      <Card className="max-w-3xl text-sm leading-7 text-berkeley/75">
+        <p>
+          Every class starts at <span className="font-mono text-berkeley">{params.init}</span>. After each rubber
+          with a winner, rating moves by K × (actual − expected). Expected chance is{" "}
+          <span className="font-mono text-[0.8rem]">1 / (1 + 10^((opp − own) / {params.scale}))</span>
+          . K is <span className="font-mono text-berkeley">{params.k}</span>, so a coin-flip rubber is about{" "}
+          {params.k / 2} points.
+        </p>
+        <p className="mt-3">
+          Margin Elo uses the same expected score, then scales the update by{" "}
+          <span className="font-mono text-[0.8rem]">
+            ln(1 + min(point gap, {params.margin_cap})) / ln(1 + {params.ref_margin})
+          </span>
+          . An 11–3 (gap 8) counts as a full update; a 12–10 counts less; a blowout above{" "}
+          {params.margin_cap} rally points is capped. Unplayed or winner-only rubbers skip the margin term.
+          The path walks group periods in order, then the knockout.
+        </p>
+      </Card>
+
       <div className="flex flex-wrap gap-2">
         {(
           [
@@ -167,7 +199,7 @@ export function ClassEloBoard({
             Rating path
             <span className="h-px flex-1 bg-berkeley/15" />
           </h2>
-          <Card className="h-full overflow-x-auto">
+          <Card className="aspect-square w-full p-3">
             <Chart history={branch.history} focus={focus} />
           </Card>
         </section>

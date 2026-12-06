@@ -9,7 +9,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "badminton:matches": "node scripts/csv-to-badminton-matches.mjs"
+    "badminton:matches": "node scripts/csv-to-badminton-matches.mjs",
+    "badminton:stats": "node --experimental-strip-types scripts/print-badminton-stats.ts"
   },
   "dependencies": {
     "next": "16.3.4",

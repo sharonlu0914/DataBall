@@ -7,6 +7,9 @@ import { statsForSport } from "@/lib/league-store";
 import { Card, PageHeader } from "@/components/Ui";
 import { isEditor } from "@/lib/auth";
 import { StatsEditor } from "@/components/LeagueEditors";
+import { BadmintonLeagueStats } from "@/components/BadmintonLeagueStats";
+import { allBadmintonLeagueMatches } from "@/lib/badminton-matches";
+import { computeLeagueStats } from "@/lib/badminton-league-stats";
 import {
   columnsForSport,
   formatStat,
@@ -44,6 +47,18 @@ function leaderFor(sport: Sport, players: Player[], col: StatColumn) {
 export default async function StatsPage({ params }: Props) {
   const { sport } = await params;
   if (!isSport(sport)) notFound();
+  if (sport === "badminton") {
+    return (
+      <div>
+        <PageHeader
+          kicker={sportLabel(sport)}
+          title="Stats"
+          lede="Class table, head-to-head, event strength, and the matches that swung the league."
+        />
+        <BadmintonLeagueStats stats={computeLeagueStats(allBadmintonLeagueMatches())} />
+      </div>
+    );
+  }
   const custom = statsForSport(sport);
   const sportPlayers = allPlayers().filter((p) => p.sports.includes(sport));
   const cols = columnsInUse(sport, sportPlayers);

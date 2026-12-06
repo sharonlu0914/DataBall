@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Card } from "@/components/Ui";
 import { FaceAvatar } from "@/components/FaceAvatar";
@@ -160,8 +160,18 @@ function PairingFolder({
   roster: RosterPerson[];
 }) {
   const [open, setOpen] = useState(startOpen);
+  const [focused, setFocused] = useState(false);
+
+  useEffect(() => {
+    if (decodeURIComponent(window.location.hash.slice(1)) !== pairing.key) return;
+    setOpen(true);
+    setFocused(true);
+    window.requestAnimationFrame(() => {
+      document.getElementById(pairing.key)?.scrollIntoView({ block: "start" });
+    });
+  }, [pairing.key]);
   const empty = pairing.events.every((row) => !row.winner && row.games.length === 0);
-  const headline = pairing.complete ? `${pairing.winsA}:${pairing.winsB}` : empty ? "No data yet" : "Unfinished";
+  const headline = pairing.complete ? `${pairing.winsA}:${pairing.winsB}` : empty ? "No data yet" : "Not decided";
   const dualWinner = pairing.complete
     ? pairing.winsA > pairing.winsB
       ? pairing.teamA
@@ -172,7 +182,10 @@ function PairingFolder({
 
   return (
     <details
-      className="group/folder overflow-hidden rounded-xl border border-berkeley/10 bg-white"
+      id={pairing.key}
+      className={`group/folder scroll-mt-24 overflow-hidden rounded-xl border bg-white ${
+        focused ? "border-gold ring-2 ring-gold/70" : "border-berkeley/10"
+      }`}
       open={open}
       onToggle={(event) => {
         if (event.currentTarget !== event.target) return;
@@ -189,7 +202,7 @@ function PairingFolder({
           </p>
           {!pairing.complete ? (
             <span className="label-ui text-[0.65rem] text-berkeley/45">
-              {headline === "No data yet" ? "No data yet" : "Unfinished"}
+              {headline === "No data yet" ? "No data yet" : "Not decided"}
             </span>
           ) : null}
         </div>
