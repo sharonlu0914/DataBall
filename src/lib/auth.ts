@@ -23,7 +23,7 @@ export function authPassword() {
 
 export function editorEmails() {
   const raw =
-    process.env.EDITOR_EMAILS || "sharonlu0914@gmail.com,202860116@stu.scls-sh.org";
+    process.env.EDITOR_EMAILS || "sharonlu0914@gmail.com";
   return raw
     .split(",")
     .map((value) => value.trim().toLowerCase())
@@ -61,7 +61,9 @@ export function readSessionToken(token: string | undefined): Session | null {
 
 export async function getSession(): Promise<Session | null> {
   const token = (await cookies()).get(SESSION_COOKIE)?.value;
-  return readSessionToken(token);
+  const session = readSessionToken(token);
+  if (!session) return null;
+  return { ...session, role: isEditorEmail(session.email) ? "editor" : "viewer" };
 }
 
 export async function isEditor() {
