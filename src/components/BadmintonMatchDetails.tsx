@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Card } from "@/components/Ui";
+import { FaceAvatar } from "@/components/FaceAvatar";
 import { BADMINTON_EVENTS, type BadmintonEventKey } from "@/lib/types";
 import type { BadmintonLeagueMatch, BadmintonPairing } from "@/lib/badminton-matches";
 
@@ -43,15 +44,12 @@ function findPlayer(roster: RosterPerson[], name: string) {
   return roster.find((row) => row.name.trim().toLowerCase() === key);
 }
 
-function PlayerChip({ name, roster }: { name?: string; roster: RosterPerson[] }) {
+function PlayerChip({ name, seed, roster }: { name?: string; seed: string; roster: RosterPerson[] }) {
   const label = name?.trim() || "";
   const person = label ? findPlayer(roster, label) : undefined;
-  const initial = (label || "?").slice(0, 1).toUpperCase();
   const body = (
     <>
-      <span className="flex h-11 w-11 items-center justify-center rounded-full bg-berkeley text-sm font-heading text-gold">
-        {label ? initial : ""}
-      </span>
+      <FaceAvatar name={label || seed} />
       <span className={`mt-1 max-w-[6.5rem] text-center text-xs leading-4 ${person ? "hover:text-gold-dark" : "text-berkeley/45"}`}>
         {label || "To be filled"}
       </span>
@@ -88,7 +86,7 @@ function Side({
       </Link>
       <div className="mt-3 flex flex-wrap justify-center gap-4">
         {slots.map((name, index) => (
-          <PlayerChip key={`${team}-${index}`} name={name} roster={roster} />
+          <PlayerChip key={`${team}-${index}`} name={name} seed={`${team}-${event}-${index}`} roster={roster} />
         ))}
       </div>
     </div>
