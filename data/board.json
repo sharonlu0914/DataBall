@@ -2,20 +2,16 @@
   {
     "id": "news-528423",
     "type": "news",
-    "size": "wide",
+    "size": "square",
     "slugs": [
-      "please-support-sharon-carson-8817"
+      "26-27-starts-with-badminton-1659",
+      "welcome-to-databall-2888"
     ]
-  },
-  {
-    "id": "elo-554740",
-    "type": "schedule",
-    "size": "wide"
   },
   {
     "id": "elo-pick-1010",
     "type": "elo",
-    "size": "wide",
+    "size": "square",
     "title": "Elo pick"
   }
 ]

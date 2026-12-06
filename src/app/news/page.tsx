@@ -5,8 +5,58 @@ import { sportLabel } from "@/lib/sports";
 import { allNews } from "@/lib/news-store";
 import { isEditor } from "@/lib/auth";
 import { AddStory, DeleteStory } from "@/components/AddStory";
+import type { NewsPost } from "@/lib/types";
 
 export const metadata: Metadata = { title: "News" };
+
+function StoryCard({
+  post,
+  editor,
+  tall,
+}: {
+  post: NewsPost;
+  editor: boolean;
+  tall?: boolean;
+}) {
+  return (
+    <Card className={tall ? "flex h-full flex-col overflow-hidden p-0" : ""}>
+      {post.coverUrl ? (
+        <Link href={`/news/${post.slug}`} className={tall ? "block" : ""}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={post.coverUrl}
+            alt=""
+            className={
+              tall
+                ? "aspect-[3/4] w-full object-cover"
+                : "mb-4 max-h-56 w-full rounded-lg object-cover"
+            }
+          />
+        </Link>
+      ) : null}
+      <div className={tall ? "flex flex-1 flex-col p-5" : ""}>
+        <p className="label-ui text-[0.7rem] text-berkeley/50">
+          {post.date}
+          {post.sport ? ` · ${sportLabel(post.sport)}` : ""}
+        </p>
+        <h2 className={`mt-2 ${tall ? "text-3xl" : "text-2xl"}`}>
+          <Link href={`/news/${post.slug}`} className="hover:text-gold-dark">
+            {post.title}
+          </Link>
+        </h2>
+        <p className="mt-2 text-berkeley/70">{post.excerpt}</p>
+        {editor ? (
+          <div className="mt-3 flex gap-4">
+            <Link href={`/news/${post.slug}`} className="text-sm hover:underline">
+              Edit
+            </Link>
+            <DeleteStory slug={post.slug} />
+          </div>
+        ) : null}
+      </div>
+    </Card>
+  );
+}
 
 export default async function NewsPage({
   searchParams,
@@ -15,6 +65,8 @@ export default async function NewsPage({
 }) {
   const { error } = await searchParams;
   const [posts, editor] = await Promise.all([allNews(), isEditor()]);
+  const tall = posts.filter((post) => Boolean(post.coverUrl));
+  const short = posts.filter((post) => !post.coverUrl);
 
   return (
     <div>
@@ -32,35 +84,17 @@ export default async function NewsPage({
       </div>
       {error ? <p className="mb-6 text-sm text-gold-dark">Title and body are required.</p> : null}
       {posts.length === 0 ? <p className="text-sm text-berkeley/60">No stories yet.</p> : null}
-      <div className="space-y-4">
-        {posts.map((post) => (
-          <Card key={post.slug}>
-            {post.coverUrl ? (
-              <Link href={`/news/${post.slug}`}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={post.coverUrl} alt="" className="mb-4 max-h-56 w-full rounded-lg object-cover" />
-              </Link>
-            ) : null}
-            <p className="label-ui text-[0.7rem] text-berkeley/50">
-              {post.date}
-              {post.sport ? ` · ${sportLabel(post.sport)}` : ""}
-            </p>
-            <h2 className="mt-2 text-2xl">
-              <Link href={`/news/${post.slug}`} className="hover:text-gold-dark">
-                {post.title}
-              </Link>
-            </h2>
-            <p className="mt-2 text-berkeley/70">{post.excerpt}</p>
-            {editor ? (
-              <div className="mt-3 flex gap-4">
-                <Link href={`/news/${post.slug}`} className="text-sm hover:underline">
-                  Edit
-                </Link>
-                <DeleteStory slug={post.slug} />
-              </div>
-            ) : null}
-          </Card>
-        ))}
+      <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2">
+        <div className="order-2 flex flex-col gap-4 md:order-1">
+          {short.map((post) => (
+            <StoryCard key={post.slug} post={post} editor={editor} />
+          ))}
+        </div>
+        <div className="order-1 flex flex-col gap-4 md:order-2">
+          {tall.map((post) => (
+            <StoryCard key={post.slug} post={post} editor={editor} tall />
+          ))}
+        </div>
       </div>
     </div>
   );
