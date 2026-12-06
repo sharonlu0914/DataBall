@@ -7,7 +7,7 @@ import {
   isEditorEmail,
   signSession,
 } from "@/lib/auth";
-import { findUser, hashPassword } from "@/lib/users";
+import { findUser, hashPassword, photoFor } from "@/lib/users";
 
 export async function POST(request: Request) {
   const form = await request.formData();
@@ -31,6 +31,7 @@ export async function POST(request: Request) {
     email,
     role: isEditorEmail(email) ? ("editor" as const) : ("viewer" as const),
     name: user?.name,
+    photoUrl: user?.photoUrl ?? photoFor(email),
   };
   const jar = await cookies();
   jar.set(SESSION_COOKIE, signSession(session), {

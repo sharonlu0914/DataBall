@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { SESSION_COOKIE, getSession, signSession } from "@/lib/auth";
-import { findUser, saveUser } from "@/lib/users";
+import { findUser, photoFor, saveUser } from "@/lib/users";
 
 export async function POST(request: Request) {
   const session = await getSession();
@@ -19,7 +19,7 @@ export async function POST(request: Request) {
   }
   (await cookies()).set(
     SESSION_COOKIE,
-    signSession({ ...session, name }),
+    signSession({ ...session, name, photoUrl: session.photoUrl ?? photoFor(session.email) }),
     { httpOnly: true, sameSite: "lax", path: "/" },
   );
   return NextResponse.redirect(new URL("/account?saved=1", request.url), 303);

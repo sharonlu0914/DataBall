@@ -10,6 +10,7 @@ export type Session = {
   email: string;
   role: Role;
   name?: string;
+  photoUrl?: string;
 };
 
 function secret() {
