@@ -13,11 +13,11 @@ function classHref(code: string) {
   return `/classes/${code.trim().toLowerCase()}`;
 }
 
-function Chart({ history }: { history: RatingBranch["history"] }) {
+function Chart({ history, focus }: { history: RatingBranch["history"]; focus: string | null }) {
   const teams = Object.keys(history[0]?.ratings ?? {}).sort();
   if (teams.length === 0 || history.length < 2) return null;
   const w = 860;
-  const h = 280;
+  const h = 320;
   const padL = 48;
   const padR = 72;
   const padT = 16;
@@ -27,6 +27,7 @@ function Chart({ history }: { history: RatingBranch["history"] }) {
   const hi = Math.max(...values) + 20;
   const x = (i: number) => padL + (i * (w - padL - padR)) / Math.max(1, history.length - 1);
   const y = (v: number) => padT + ((hi - v) / (hi - lo)) * (h - padT - padB);
+  const order = focus ? [...teams.filter((t) => t !== focus), focus] : teams;
 
   return (
     <svg viewBox={`0 0 ${w} ${h}`} className="h-auto w-full" role="img" aria-label="Elo over time">
@@ -35,13 +36,26 @@ function Chart({ history }: { history: RatingBranch["history"] }) {
           {snap.label.replace("Group period ", "P")}
         </text>
       ))}
-      {teams.map((team, ti) => {
+      {order.map((team) => {
+        const ti = teams.indexOf(team);
+        const lit = !focus || focus === team;
         const pts = history.map((snap, i) => `${x(i).toFixed(1)},${y(snap.ratings[team]).toFixed(1)}`).join(" ");
         const last = history[history.length - 1].ratings[team];
         return (
-          <g key={team}>
-            <polyline fill="none" stroke={COLORS[ti % COLORS.length]} strokeWidth="2.2" points={pts} />
-            <text x={w - padR + 8} y={y(last) + 4} fontSize="11" fill={COLORS[ti % COLORS.length]}>
+          <g key={team} opacity={lit ? 1 : 0.18}>
+            <polyline
+              fill="none"
+              stroke={COLORS[ti % COLORS.length]}
+              strokeWidth={focus === team ? 3.6 : 2.2}
+              points={pts}
+            />
+            <text
+              x={w - padR + 8}
+              y={y(last) + 4}
+              fontSize={focus === team ? 13 : 11}
+              fontWeight={focus === team ? 700 : 400}
+              fill={COLORS[ti % COLORS.length]}
+            >
               {team}
             </text>
           </g>
@@ -59,6 +73,7 @@ export function ClassEloBoard({
   records: Record<string, RubberRecord>;
 }) {
   const [kind, setKind] = useState<"plain" | "margin">("plain");
+  const [focus, setFocus] = useState<string | null>(null);
   const [predA, setPredA] = useState(file.plain.ratings[0]?.team ?? "");
   const [predB, setPredB] = useState(file.plain.ratings[1]?.team ?? "");
   const [revealed, setRevealed] = useState(false);
@@ -98,56 +113,65 @@ export function ClassEloBoard({
         ))}
       </div>
 
-      <section>
-        <h2 className="label-ui mb-4 flex items-center gap-3 text-[0.75rem] text-berkeley/50">
-          Current board
-          <span className="h-px flex-1 bg-berkeley/15" />
-        </h2>
-        <div className="space-y-2">
-          {branch.ratings.map((row, index) => {
-            const rec = records[row.team];
-            const delta = row.team in last && row.team in prev ? last[row.team] - prev[row.team] : null;
-            return (
-              <div
-                key={row.team}
-                className={`flex w-full items-center gap-4 rounded-lg border bg-white px-4 py-3 ${
-                  index === 0 ? "border-gold" : "border-berkeley/10"
-                }`}
-              >
-                <span className={`w-8 font-mono text-sm font-bold ${index === 0 ? "text-gold-dark" : "text-berkeley/35"}`}>
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <span className="min-w-0 flex-1">
-                  <Link href={classHref(row.team)} className="font-heading text-lg hover:text-gold-dark">
-                    {row.team}
-                  </Link>
-                  <span className="ml-2 font-mono text-[10px] text-berkeley/40">
-                    {row.games} GP · {rec?.wins ?? 0}–{rec?.losses ?? 0}
+      <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-2">
+        <section>
+          <h2 className="label-ui mb-4 flex items-center gap-3 text-[0.75rem] text-berkeley/50">
+            Current board
+            <span className="h-px flex-1 bg-berkeley/15" />
+          </h2>
+          <div className="space-y-2">
+            {branch.ratings.map((row, index) => {
+              const rec = records[row.team];
+              const delta = row.team in last && row.team in prev ? last[row.team] - prev[row.team] : null;
+              const active = focus === row.team;
+              return (
+                <button
+                  key={row.team}
+                  type="button"
+                  onClick={() => setFocus((current) => (current === row.team ? null : row.team))}
+                  className={`flex w-full items-center gap-4 rounded-lg border bg-white px-4 py-3 text-left ${
+                    active ? "border-berkeley bg-gold/15" : index === 0 ? "border-gold" : "border-berkeley/10"
+                  } hover:border-berkeley/30`}
+                >
+                  <span className={`w-8 font-mono text-sm font-bold ${index === 0 ? "text-gold-dark" : "text-berkeley/35"}`}>
+                    {String(index + 1).padStart(2, "0")}
                   </span>
-                </span>
-                <span className="font-mono text-xl font-bold tabular-nums">
-                  {Math.round(row.rating)}
-                  {delta !== null ? (
-                    <span className={`ml-2 text-xs ${delta >= 0 ? "text-emerald-700" : "text-gold-dark"}`}>
-                      {delta >= 0 ? `+${Math.round(delta)}` : Math.round(delta)}
+                  <span className="min-w-0 flex-1">
+                    <Link
+                      href={classHref(row.team)}
+                      className="font-heading text-lg hover:text-gold-dark"
+                      onClick={(event) => event.stopPropagation()}
+                    >
+                      {row.team}
+                    </Link>
+                    <span className="ml-2 font-mono text-[10px] text-berkeley/40">
+                      {row.games} GP · {rec?.wins ?? 0}–{rec?.losses ?? 0}
                     </span>
-                  ) : null}
-                </span>
-              </div>
-            );
-          })}
-        </div>
-      </section>
+                  </span>
+                  <span className="font-mono text-xl font-bold tabular-nums">
+                    {Math.round(row.rating)}
+                    {delta !== null ? (
+                      <span className={`ml-2 text-xs ${delta >= 0 ? "text-emerald-700" : "text-gold-dark"}`}>
+                        {delta >= 0 ? `+${Math.round(delta)}` : Math.round(delta)}
+                      </span>
+                    ) : null}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </section>
 
-      <section>
-        <h2 className="label-ui mb-4 flex items-center gap-3 text-[0.75rem] text-berkeley/50">
-          Rating path
-          <span className="h-px flex-1 bg-berkeley/15" />
-        </h2>
-        <Card className="overflow-x-auto">
-          <Chart history={branch.history} />
-        </Card>
-      </section>
+        <section>
+          <h2 className="label-ui mb-4 flex items-center gap-3 text-[0.75rem] text-berkeley/50">
+            Rating path
+            <span className="h-px flex-1 bg-berkeley/15" />
+          </h2>
+          <Card className="h-full overflow-x-auto">
+            <Chart history={branch.history} focus={focus} />
+          </Card>
+        </section>
+      </div>
 
       <section>
         <h2 className="label-ui mb-4 flex items-center gap-3 text-[0.75rem] text-berkeley/50">
